@@ -4,16 +4,17 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Show, SignInButton, UserButton } from "@clerk/nextjs";
-import { Camera, Compass, GraduationCap, LogIn } from "lucide-react";
+import { Backpack, Camera, Compass, GraduationCap, LogIn } from "lucide-react";
 
 export function Navbar({ isConfigured }: { isConfigured: boolean }) {
   const pathname = usePathname();
   const isClassesPage = pathname === "/classes";
   const isGalleryPage = pathname === "/gallery";
+  const isEquipmentPage = pathname === "/equipment";
 
   return (
-    <header className="w-full sticky top-0 z-30 bg-sand-50/85 backdrop-blur-md border-b border-brand-900/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <header className="w-full sticky top-0 z-30 bg-sand-50/85 backdrop-blur-md border-b border-brand-900/10 print:hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
         <Link
           href="/"
           className="flex items-center gap-2.5 text-slate-900 no-underline group shrink-0"
@@ -33,41 +34,47 @@ export function Navbar({ isConfigured }: { isConfigured: boolean }) {
 
         <nav
           aria-label="ניווט ראשי"
-          className="flex items-center gap-2 sm:gap-4 text-sm font-medium text-slate-600"
+          className="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-medium text-slate-600 overflow-x-auto py-1"
         >
           <Link
             href="/classes"
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold transition-colors no-underline ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold transition-colors no-underline shrink-0 ${
               isClassesPage
                 ? "bg-brand-700 text-white shadow-xs"
                 : "bg-brand-50/80 text-brand-800 hover:bg-brand-100 border border-brand-200/80"
             }`}
           >
-            <GraduationCap className="w-4 h-4" />
+            <GraduationCap className="w-4 h-4 shrink-0" />
             <span>הכיתות שלנו</span>
           </Link>
 
           <Link
             href="/gallery"
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold transition-colors no-underline ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold transition-colors no-underline shrink-0 ${
               isGalleryPage
                 ? "bg-brand-700 text-white shadow-xs"
                 : "bg-brand-50/80 text-brand-800 hover:bg-brand-100 border border-brand-200/80"
             }`}
           >
-            <Camera className="w-4 h-4" />
+            <Camera className="w-4 h-4 shrink-0" />
             <span>גלריית תמונות</span>
           </Link>
 
           <Link
-            href="/#features"
-            className="hidden md:inline-block hover:text-brand-700 transition-colors no-underline"
+            href="/equipment"
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold transition-colors no-underline shrink-0 ${
+              isEquipmentPage
+                ? "bg-brand-700 text-white shadow-xs"
+                : "bg-brand-50/80 text-brand-800 hover:bg-brand-100 border border-brand-200/80"
+            }`}
           >
-            מה באתר
+            <Backpack className="w-4 h-4 shrink-0" />
+            <span>רשימת ציוד</span>
           </Link>
+
           <Link
             href="/#contact"
-            className="hidden md:inline-block hover:text-brand-700 transition-colors no-underline"
+            className="hidden lg:inline-block hover:text-brand-700 transition-colors no-underline px-2 shrink-0"
           >
             תמיכה וקשר
           </Link>
@@ -80,7 +87,7 @@ export function Navbar({ isConfigured }: { isConfigured: boolean }) {
                 <SignInButton mode="modal">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 text-sm font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <LogIn className="w-4 h-4" />
                     <span>התחברות</span>

@@ -3,6 +3,7 @@ import { isClerkConfigured } from "@/lib/clerk-config";
 import { isConvexConfigured } from "@/lib/convex-config";
 import { Navbar } from "@/components/Navbar";
 import { ClerkAuthSection } from "@/components/ClerkAuthSection";
+import { NextTripCountdown } from "@/components/NextTripCountdown";
 import { AdminUsersTable } from "@/components/AdminUsersTable";
 import { TripsAndRostersSection } from "@/components/TripsAndRostersSection";
 import {
@@ -88,6 +89,12 @@ export default function HomePage() {
                 לקראת המסע ובמהלכו – מסלולים, הכנות, עדכוני צוות וחיבור לקהילה.
                 התחברו באמצעות חשבון Google שלכם כדי להיכנס לאזור האישי.
               </p>
+
+              {/* ספירה לאחור למסע הבא (מנוהל ע"י האדמין, ניתן להסתרה בצ'קבוקס) */}
+              <NextTripCountdown
+                isClerkReady={configured}
+                isConvexReady={convexReady}
+              />
 
               {/* Visual Stats / Pillars */}
               <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg pt-2">

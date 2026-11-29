@@ -9,6 +9,7 @@
  */
 
 import type * as photos from "../photos.js";
+import type * as settings from "../settings.js";
 import type * as trips from "../trips.js";
 import type * as users from "../users.js";
 
@@ -20,6 +21,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   photos: typeof photos;
+  settings: typeof settings;
   trips: typeof trips;
   users: typeof users;
 }>;

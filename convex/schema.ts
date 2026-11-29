@@ -73,4 +73,14 @@ export default defineSchema({
     .index("by_status", ["status"])
     .index("by_student", ["studentId"])
     .index("by_trip", ["tripId"]),
+
+  // הגדרות המסע הבא עבור הספירה לאחור ב-Hero (מנוהל על ידי האדמין)
+  nextTripSettings: defineTable({
+    key: v.literal("global"),
+    date: v.string(),           // תאריך המסע הבא (YYYY-MM-DD)
+    time: v.string(),           // שעת המסע הבא (HH:mm)
+    location: v.string(),       // מקום המסע הבא
+    hideCountdown: v.boolean(), // צ'קבוקס להסתרת הספירה לאחור
+    updatedAt: v.number(),
+  }).index("by_key", ["key"]),
 });
