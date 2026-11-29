@@ -1,19 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Show, useUser } from "@clerk/nextjs";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { UserRole } from "../../convex/schema";
-import { ROLE_LABELS } from "@/lib/convex-config";
-import { Shield, Users } from "lucide-react";
+import {
+  PRESET_CLASSES,
+  ROLE_LABELS,
+  UNASSIGNED_CLASS,
+} from "@/lib/convex-config";
+import { Check, Pencil, Shield, Users, X } from "lucide-react";
 
 const ALL_ROLES: UserRole[] = ["student", "teacher", "admin", "observer"];
+const CUSTOM_CLASS_OPTION = "__custom__";
 
 function AdminUsersTableContent() {
   const { user, isLoaded } = useUser();
   const updateUserRole = useMutation(api.users.updateUserRole);
+  const updateUserClass = useMutation(api.users.updateUserClass);
+
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [customClassTargetId, setCustomClassTargetId] = useState<string | null>(
+    null
+  );
+  const [customClassInput, setCustomClassInput] = useState<string>("");
 
   const currentUser = useQuery(
     api.users.getUserByClerkId,
@@ -26,6 +37,17 @@ function AdminUsersTableContent() {
     api.users.listUsersForAdmin,
     isLoaded && user?.id && isAdmin ? { requesterClerkId: user.id } : "skip"
   );
+
+  // איסוף כל שמות הכיתות הקיימים (ט׳-י״ב + כיתות מותאמות אישית שכבר הוזנו)
+  const availableClasses = useMemo(() => {
+    const set = new Set<string>(PRESET_CLASSES);
+    for (const u of users ?? []) {
+      if (u.className && u.className.trim()) {
+        set.add(u.className.trim());
+      }
+    }
+    return Array.from(set);
+  }, [users]);
 
   // רק אדמינים רואים את הטבלה
   if (!isLoaded || !user || !isAdmin) {
@@ -40,9 +62,44 @@ function AdminUsersTableContent() {
         clerkId: targetClerkId,
         role: newRole,
       });
+      if (
+        customClassTargetId === targetClerkId &&
+        (newRole === "admin" || newRole === "observer")
+      ) {
+        setCustomClassTargetId(null);
+        setCustomClassInput("");
+      }
     } finally {
       setUpdatingId(null);
     }
+  };
+
+  const handleClassChange = async (
+    targetClerkId: string,
+    newClassName: string
+  ) => {
+    setUpdatingId(targetClerkId);
+    try {
+      await updateUserClass({
+        requesterClerkId: user.id,
+        clerkId: targetClerkId,
+        className: newClassName,
+      });
+      setCustomClassTargetId(null);
+      setCustomClassInput("");
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const openCustomClassEditor = (
+    targetClerkId: string,
+    currentClass?: string
+  ) => {
+    setCustomClassTargetId(targetClerkId);
+    setCustomClassInput(
+      currentClass && currentClass !== UNASSIGNED_CLASS ? currentClass : ""
+    );
   };
 
   return (
@@ -65,8 +122,8 @@ function AdminUsersTableContent() {
               טבלת משתמשים שהתחברו למערכת
             </h2>
             <p className="text-sm text-slate-600">
-              רשימת כל המשתמשים המסונכרנים ב-Convex ואפשרות לניהול הרשאות ודרגות
-              בזמן אמת.
+              ניהול הרשאות, מינוי מורים והקצאת כיתה (ט׳ עד י״ב או שם כיתה מותאם
+              אישית) לכל מורה ותלמיד.
             </p>
           </div>
 
@@ -83,11 +140,9 @@ function AdminUsersTableContent() {
           className="admin-table-wrapper"
         >
           <table className="admin-users-table">
-            <caption
-              id="admin-users-table-caption"
-              className="sr-only"
-            >
-              טבלת כל המשתמשים שהתחברו למערכת מסע נירים ודרגות ההרשאה שלהם
+            <caption id="admin-users-table-caption" className="sr-only">
+              טבלת כל המשתמשים שהתחברו למערכת מסע נירים, דרגות ההרשאה והכיתות
+              שלהם
             </caption>
             <thead>
               <tr>
@@ -95,6 +150,7 @@ function AdminUsersTableContent() {
                 <th scope="col">אימייל</th>
                 <th scope="col">דרגה נוכחית</th>
                 <th scope="col">שינוי דרגה</th>
+                <th scope="col">כיתה (מורה / תלמיד)</th>
                 <th scope="col">כניסה אחרונה</th>
               </tr>
             </thead>
@@ -104,6 +160,7 @@ function AdminUsersTableContent() {
                   <th scope="row" className="text-slate-500">
                     טוען משתמשים מ-Convex...
                   </th>
+                  <td />
                   <td />
                   <td />
                   <td />
@@ -118,11 +175,17 @@ function AdminUsersTableContent() {
                   <td />
                   <td />
                   <td />
+                  <td />
                 </tr>
               ) : (
                 users.map((u) => {
                   const roleMeta = ROLE_LABELS[u.role];
                   const isCurrentUser = u.clerkId === user.id;
+                  const canHaveClass =
+                    u.role === "student" || u.role === "teacher";
+                  const currentClass = u.className || UNASSIGNED_CLASS;
+                  const isEditingCustom = customClassTargetId === u.clerkId;
+
                   const formattedDate = new Intl.DateTimeFormat("he-IL", {
                     dateStyle: "short",
                     timeStyle: "short",
@@ -191,6 +254,108 @@ function AdminUsersTableContent() {
                             </option>
                           ))}
                         </select>
+                      </td>
+
+                      {/* טור כיתה: מוצג רק למורה ולתלמיד; אדמינים ומשקיפים לא משויכים לכיתה */}
+                      <td>
+                        {!canHaveClass ? (
+                          <span className="text-xs text-slate-400 italic">
+                            לא משויך לכיתה
+                          </span>
+                        ) : isEditingCustom ? (
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              value={customClassInput}
+                              onChange={(e) =>
+                                setCustomClassInput(e.target.value)
+                              }
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                  e.preventDefault();
+                                  handleClassChange(
+                                    u.clerkId,
+                                    customClassInput.trim() || UNASSIGNED_CLASS
+                                  );
+                                } else if (e.key === "Escape") {
+                                  setCustomClassTargetId(null);
+                                }
+                              }}
+                              placeholder="הקלד שם כיתה..."
+                              aria-label={`הקלדת שם כיתה מותאם אישית עבור ${u.name}`}
+                              className="w-28 rounded-xl border border-brand-400 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                              autoFocus
+                            />
+                            <button
+                              type="button"
+                              disabled={updatingId === u.clerkId}
+                              onClick={() =>
+                                handleClassChange(
+                                  u.clerkId,
+                                  customClassInput.trim() || UNASSIGNED_CLASS
+                                )
+                              }
+                              title="שמירת כיתה"
+                              className="p-1.5 rounded-lg bg-brand-700 text-white hover:bg-brand-800 disabled:opacity-50 cursor-pointer"
+                            >
+                              <Check className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setCustomClassTargetId(null)}
+                              title="ביטול"
+                              className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center gap-1.5">
+                            <select
+                              aria-label={`בחירת כיתה עבור ${u.name}`}
+                              value={currentClass}
+                              disabled={updatingId === u.clerkId}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                if (val === CUSTOM_CLASS_OPTION) {
+                                  openCustomClassEditor(
+                                    u.clerkId,
+                                    currentClass
+                                  );
+                                } else {
+                                  handleClassChange(u.clerkId, val);
+                                }
+                              }}
+                              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600 disabled:opacity-50 cursor-pointer ${
+                                currentClass === UNASSIGNED_CLASS
+                                  ? "border-amber-200 bg-amber-50/70 text-amber-800"
+                                  : "border-brand-200 bg-brand-50/70 text-brand-900"
+                              }`}
+                            >
+                              {availableClasses.map((cls) => (
+                                <option key={cls} value={cls}>
+                                  {cls === UNASSIGNED_CLASS
+                                    ? "טרם נקבע"
+                                    : `כיתה ${cls}`}
+                                </option>
+                              ))}
+                              <option value={CUSTOM_CLASS_OPTION}>
+                                + הקלדת כיתה מותאמת אישית...
+                              </option>
+                            </select>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openCustomClassEditor(u.clerkId, currentClass)
+                              }
+                              title="הקלדת שם כיתה מותאם אישית"
+                              aria-label={`הקלדת שם כיתה מותאם אישית עבור ${u.name}`}
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition-colors cursor-pointer"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
                       </td>
 
                       <td className="text-xs text-slate-500 whitespace-nowrap">

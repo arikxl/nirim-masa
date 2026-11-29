@@ -5,8 +5,8 @@ import { useMutation, useQuery } from "convex/react";
 import { useUser } from "@clerk/nextjs";
 import { api } from "../../convex/_generated/api";
 import type { UserRole } from "../../convex/schema";
-import { ROLE_LABELS } from "@/lib/convex-config";
-import { Check, Database, Loader2, UserCog } from "lucide-react";
+import { ROLE_LABELS, UNASSIGNED_CLASS } from "@/lib/convex-config";
+import { Check, Database, GraduationCap, Loader2, UserCog } from "lucide-react";
 
 export function ConvexUserSyncPanel() {
   const { user, isLoaded } = useUser();
@@ -73,6 +73,8 @@ export function ConvexUserSyncPanel() {
 
   const currentRole: UserRole = convexUser?.role ?? "student";
   const roleInfo = ROLE_LABELS[currentRole];
+  const hasClass = currentRole === "student" || currentRole === "teacher";
+  const currentClass = convexUser?.className || UNASSIGNED_CLASS;
 
   return (
     <div className="w-full rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col gap-3 text-start">
@@ -115,6 +117,24 @@ export function ConvexUserSyncPanel() {
           <span>{roleInfo.label}</span>
         </span>
       </div>
+
+      {hasClass && (
+        <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
+          <span className="text-xs text-slate-500 flex items-center gap-1.5">
+            <GraduationCap className="w-3.5 h-3.5 text-brand-700" />
+            <span>כיתה משויכת:</span>
+          </span>
+          <span
+            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
+              currentClass === UNASSIGNED_CLASS
+                ? "bg-amber-50 text-amber-800 border-amber-200"
+                : "bg-brand-50 text-brand-800 border-brand-200"
+            }`}
+          >
+            {currentClass}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

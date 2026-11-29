@@ -171,7 +171,8 @@ body {
   --label-2: "אימייל";
   --label-3: "דרגה";
   --label-4: "שינוי דרגה";
-  --label-5: "כניסה אחרונה";
+  --label-5: "כיתה";
+  --label-6: "כניסה אחרונה";
 }
 
 .admin-users-table thead {
@@ -277,6 +278,13 @@ body {
 
   .admin-users-table tbody td:nth-child(5)::before {
     content: var(--label-5) ": ";
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .admin-users-table tbody td:nth-child(6)::before {
+    content: var(--label-6) ": ";
     font-weight: 600;
     font-size: 0.75rem;
     color: #64748b;

@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Show, useUser } from "@clerk/nextjs";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Doc, Id } from "../../convex/_generated/dataModel";
+import { UNASSIGNED_CLASS } from "@/lib/convex-config";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Camera,
   Check,
   Compass,
   ExternalLink,
@@ -420,9 +423,14 @@ function TripsAndRostersContent() {
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-extrabold text-slate-900">
-                    הטיולים ששויכו אליי ({currentUser.name})
-                  </h2>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-xl font-extrabold text-slate-900">
+                      הטיולים ששויכו אליי ({currentUser.name})
+                    </h2>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-brand-800 border border-brand-200">
+                      כיתה: {currentUser.className || UNASSIGNED_CLASS}
+                    </span>
+                  </div>
                   <p className="text-xs text-slate-600">
                     רשימת המסלולים והטיולים ששויכו אליך על ידי המורה שלך במסע
                     נירים
@@ -430,12 +438,21 @@ function TripsAndRostersContent() {
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-brand-200 text-sm font-bold text-brand-800 self-start sm:self-center">
-                <span>
-                  סה״כ טיולים: {myStudentTrips ? myStudentTrips.length : 0}
-                </span>
-                <span className="text-slate-300">|</span>
-                <span>סה״כ מרחק: {totalMyKm} ק״מ</span>
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                <Link
+                  href="/gallery"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-brand-700 text-white hover:bg-brand-800 text-xs font-bold no-underline transition-colors shadow-xs"
+                >
+                  <Camera className="w-4 h-4" />
+                  <span>העלאת תמונות לגלריה (עד 5 לטיול)</span>
+                </Link>
+                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-brand-200 text-sm font-bold text-brand-800">
+                  <span>
+                    סה״כ טיולים: {myStudentTrips ? myStudentTrips.length : 0}
+                  </span>
+                  <span className="text-slate-300">|</span>
+                  <span>סה״כ מרחק: {totalMyKm} ק״מ</span>
+                </div>
               </div>
             </div>
 
@@ -479,23 +496,39 @@ function TripsAndRostersContent() {
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-extrabold text-slate-900">
-                    רשימת התלמידים שלי ושיוך טיולים ({currentUser.name})
-                  </h2>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-xl font-extrabold text-slate-900">
+                      רשימת התלמידים שלי ושיוך טיולים ({currentUser.name})
+                    </h2>
+                    {isTeacher && (
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-blue-800 border border-blue-200">
+                        כיתה: {currentUser.className || UNASSIGNED_CLASS}
+                      </span>
+                    )}
+                  </div>
                   <p className="text-xs text-slate-600">
-                    בחרו את התלמידים שלכם ושייכו לכל תלמיד טיולים מתוך מאגר
-                    הטיולים הקיים
+                    תלמידים המשויכים לכיתה שלך מופיעים כאן אוטומטית, וניתן גם
+                    לבחור תלמידים נוספים ולשייך להם טיולים
                   </p>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-bold text-blue-800 self-start sm:self-center">
-                <Users className="w-3.5 h-3.5" />
-                <span>
-                  {myTeacherStudents ? myTeacherStudents.length : 0} תלמידים
-                  ברשימה שלי
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                <Link
+                  href="/gallery"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-700 text-white hover:bg-blue-800 text-xs font-bold no-underline transition-colors shadow-xs"
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>אישור תמונות תלמידים לגלריה</span>
+                </Link>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-bold text-blue-800">
+                  <Users className="w-3.5 h-3.5" />
+                  <span>
+                    {myTeacherStudents ? myTeacherStudents.length : 0} תלמידים
+                    ברשימה שלי
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
 
             {/* בחירת תלמידים לשיוך לרשימת המורה */}
@@ -515,9 +548,16 @@ function TripsAndRostersContent() {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {allStudents.map((student) => {
-                    const isMyStudent = (
+                    const isSameClass =
+                      Boolean(currentUser.className) &&
+                      currentUser.className !== UNASSIGNED_CLASS &&
+                      currentUser.className === student.className;
+                    const isManualStudent = (
                       currentUser.studentIds ?? []
                     ).includes(student._id);
+                    const isMyStudent = isSameClass || isManualStudent;
+                    const studentClass = student.className || UNASSIGNED_CLASS;
+
                     return (
                       <button
                         key={student._id}
@@ -533,6 +573,15 @@ function TripsAndRostersContent() {
                       >
                         {isMyStudent && <Check className="w-3.5 h-3.5" />}
                         <span>{student.name}</span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-md ${
+                            isMyStudent
+                              ? "bg-blue-800/80 text-blue-100"
+                              : "bg-slate-200/80 text-slate-600"
+                          }`}
+                        >
+                          {studentClass}
+                        </span>
                       </button>
                     );
                   })}
@@ -558,9 +607,14 @@ function TripsAndRostersContent() {
                           {student.name.slice(0, 2)}
                         </div>
                         <div>
-                          <h3 className="font-bold text-slate-900 text-sm">
-                            {student.name}
-                          </h3>
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-bold text-slate-900 text-sm">
+                              {student.name}
+                            </h3>
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                              כיתה: {student.className || UNASSIGNED_CLASS}
+                            </span>
+                          </div>
                           <p className="text-xs text-slate-500">
                             {student.email}
                           </p>

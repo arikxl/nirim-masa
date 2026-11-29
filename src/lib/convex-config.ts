@@ -5,6 +5,16 @@ export function isConvexConfigured(): boolean {
   return url.startsWith("https://") || url.startsWith("http://");
 }
 
+export const UNASSIGNED_CLASS = "טרם נקבע";
+
+export const PRESET_CLASSES = [
+  UNASSIGNED_CLASS,
+  "ט׳",
+  "י׳",
+  "י״א",
+  "י״ב",
+] as const;
+
 export const ROLE_LABELS: Record<
   "student" | "teacher" | "admin" | "observer",
   { label: string; description: string; badgeClass: string }
