@@ -21,22 +21,23 @@ export const ROLE_LABELS: Record<
 > = {
   student: {
     label: "תלמיד",
-    description: "משתתף במסע נירים",
-    badgeClass: "bg-brand-100 text-brand-800 border-brand-200",
+    description: "משתתף במסע ניצן נירים",
+    badgeClass: "bg-on-primary-container/70 text-primary border-primary/20",
   },
   teacher: {
     label: "מורה",
     description: "מלווה ואיש צוות חינוכי",
-    badgeClass: "bg-blue-100 text-blue-800 border-blue-200",
+    badgeClass: "bg-surface-container-low text-on-surface border-outline-variant",
   },
   admin: {
     label: "אדמין",
-    description: "מנהל מערכת מסע נירים",
-    badgeClass: "bg-purple-100 text-purple-800 border-purple-200",
+    description: "מנהל מערכת מסע ניצן נירים",
+    badgeClass:
+      "bg-secondary-container text-on-secondary-container border-secondary/20",
   },
   observer: {
     label: "משקיף",
     description: "הרשאת צפייה ומעקב",
-    badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
+    badgeClass: "bg-amber-50 text-tertiary border-tertiary/20",
   },
 };

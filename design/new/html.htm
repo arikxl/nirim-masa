@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מסע נירים — נייד</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#065F46',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#047857',
+        'on-primary-container': '#D1FAE5',
+        'secondary': '#BE123C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFE4E6',
+        'on-secondary-container': '#881337',
+        'tertiary': '#B45309',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAFAFA',
+        'on-background': '#18181B',
+        'surface': '#FAFAFA',
+        'surface-dim': '#E4E4E7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F4F5',
+        'surface-container': '#F4F4F5',
+        'surface-container-high': '#E4E4E7',
+        'surface-container-highest': '#D4D4D8',
+        'on-surface': '#18181B',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'inverse-surface': '#18181B',
+        'inverse-on-surface': '#FAFAFA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&amp;family=Heebo:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">מסע נירים</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">חינוך, שטח וקהילה</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-9 rounded-md bg-primary text-on-primary">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">התחברות</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="תפריט ניווט" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-low text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl pb-gutter-xl">
+
+      <!-- Hero Photo + Title -->
+      <section class="flex flex-col gap-gutter-md px-gutter-md pt-gutter-md">
+        <div class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgBgHxaeN3jioUIY3bp7CBG63QS0OQSfVj_Txk_jq-KXy8Uda6EfE9A-P4-LiMNm59yhyYT2Twy4TvPKsEwCAOb8K2Xqj4I4sO3HFhZ35b2VspdyrOaPWv-kHwb7rrMsDtGc-QA5i9XXKORPjHz20qO10YOyx8XegtLXIxVbIWkYokJl3lIPxLM8zV-OsT54F4SW5lX_L1vyj8MeMuEvD4ZJOyebRTDjFh9O_uGqJJCisLdvW8Llzhl8rh" alt="תלמידי תיכון נירים צועדים בשביל מדברי בהרי אילת" class="w-full aspect-video object-cover">
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">hiking</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">המסע הבא • הרי אילת</span>
+            </span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+            יוצאים לדרך משותפת במסע נירים
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            הבית הדיגיטלי של מסעות השטח בתיכון נירים — רשימת ציוד, כיתות וחיבור ישיר לאזור האישי של התלמידים וההורים.
+          </p>
+        </div>
+      </section>
+
+      <!-- Mobile Login Card -->
+      <section class="px-gutter-md">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant">
+          <header class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">אזור אישי לתלמידים והורים</h2>
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">verified_user</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              צפייה בשיבוץ הכיתתי, אישורי הורים ועדכונים חיים מהשטח.
+            </p>
+          </header>
+
+          <footer class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">כניסה עם חשבון Google</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-surface-container-low text-on-surface border border-outline-variant">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">כניסה עם פרטי משתמש</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Mobile Countdown -->
+      <section class="px-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">הספירה לאחור למסע הקרוב</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+              הרי אילת • 31.12.2026 • 07:00
+            </span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-md bg-primary text-on-primary flex flex-col items-center">
+              <span class="font-mono text-title-lg tabular-nums" data-design-text-token="title-lg">29</span>
+              <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">ימים</span>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col items-center">
+              <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">20</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">שעות</span>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col items-center">
+              <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">24</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">דקות</span>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-secondary-container text-on-secondary-container flex flex-col items-center">
+              <span class="font-mono text-title-lg tabular-nums" data-design-text-token="title-lg">59</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">שניות</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Public Portal Quick Links -->
+      <section class="px-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">היערכות למסע הקרוב</h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: card-interactive -->
+          <a href="#equipment" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backpack</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">רשימת ציוד למסע</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">23 פריטים חיוניים • דגשי בטיחות</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="#classes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">הכיתות שלנו</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">שכבות ט׳–י״ב ומחנכים מלווים</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="#gallery" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">גלריית תמונות מהמסעות</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">רגעים מהשטח שצולמו ע״י התלמידים</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs text-center">
+      <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        © 2026 מסע נירים — תיכון נירים
+      </p>
+      <a href="#support" class="font-label text-label-sm text-secondary underline underline-offset-4" data-design-text-token="label-sm">תמיכה וקשר לצוות</a>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,36 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowRight,
-  Backpack,
-  CheckCircle2,
   Download,
-  Footprints,
-  HeartPulse,
   Loader2,
-  Moon,
   Printer,
-  RotateCcw,
-  School,
-  Shirt,
-  Sparkles,
 } from "lucide-react";
 
 export type EquipmentItem = {
   id: string;
   label: string;
   note?: string;
-  badge?: "חובה" | "מקבלים מבית הספר" | "חשוב";
+  badge?: "חובה" | "מקבלים מבית הספר" | "בטיחות";
 };
 
 export type EquipmentCategory = {
   id: string;
   title: string;
-  subtitle: string;
-  iconName: "footprints" | "shirt" | "moon" | "heart" | "school";
   items: EquipmentItem[];
 };
 
@@ -38,8 +25,6 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: "walking-essentials",
     title: "1. מים, הנעלה וציוד שטח",
-    subtitle: "פריטי יסוד להליכה בטוחה במסלול ובמחנה",
-    iconName: "footprints",
     items: [
       {
         id: "water-bottles",
@@ -54,8 +39,7 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
       {
         id: "night-sandals",
         label: "סנדלים ללילה (אסור ללכת עם כפכפים)",
-        note: "דגש בטיחות: חל איסור להסתובב עם כפכפים בשטח",
-        badge: "חשוב",
+        badge: "בטיחות",
       },
       {
         id: "hat",
@@ -77,8 +61,6 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: "clothing-day",
     title: "2. ביגוד לימי המסע",
-    subtitle: "בגדי הליכה והחלפה ל-3 ימי מסע",
-    iconName: "shirt",
     items: [
       {
         id: "walking-clothes",
@@ -95,8 +77,6 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: "warm-night-clothing",
     title: "3. ביגוד חם לערב וללילה",
-    subtitle: "שכבות חמות ללינת שטח",
-    iconName: "moon",
     items: [
       {
         id: "thermal-shirt",
@@ -125,8 +105,6 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: "hygiene-medical",
     title: "4. היגיינה, הגנה ותרופות",
-    subtitle: "ציוד אישי, בריאות והגנה בשטח",
-    iconName: "heart",
     items: [
       {
         id: "personal-meds",
@@ -162,8 +140,6 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: "school-supplied-gear",
     title: "5. ציוד שמקבלים מבית הספר",
-    subtitle: "ציוד שיחולק לתלמידים על ידי בית הספר (סמנו לאחר קבלתו)",
-    iconName: "school",
     items: [
       {
         id: "school-backpack",
@@ -184,24 +160,9 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   },
 ];
 
-function CategoryIcon({ name }: { name: EquipmentCategory["iconName"] }) {
-  switch (name) {
-    case "footprints":
-      return <Footprints className="w-5 h-5" />;
-    case "shirt":
-      return <Shirt className="w-5 h-5" />;
-    case "moon":
-      return <Moon className="w-5 h-5" />;
-    case "heart":
-      return <HeartPulse className="w-5 h-5" />;
-    case "school":
-      return <School className="w-5 h-5" />;
-  }
-}
-
 /**
  * מייצר קובץ PDF תקני (A4) בעברית מלאה (RTL) מתוך רשימת הציוד והסימונים הנוכחיים
- * ומוריד אותו ישירות למחשב/לנייד של המשתמש.
+ * בצבעי מערכת העיצוב של Stitch (#065F46, #BE123C, #FFDAD6).
  */
 function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
   const widthPx = 1240; // A4 @ 150 DPI
@@ -216,38 +177,36 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
     return;
   }
 
-  // רקע הדף
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, 0, widthPx, heightPx);
 
-  // כותרת עליונה ירוקה
-  ctx.fillStyle = "#15803d";
+  // כותרת עליונה בצבע Primary של Stitch (#065F46)
+  ctx.fillStyle = "#065F46";
   ctx.fillRect(0, 0, widthPx, 150);
 
   ctx.direction = "rtl";
   ctx.textAlign = "right";
 
-  // כותרת ראשית
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 40px Heebo, Arial, sans-serif";
-  ctx.fillText("מסע נירים – רשימת ציוד למסע", widthPx - 60, 70);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 40px Rubik, Heebo, Arial, sans-serif";
+  ctx.fillText("רשימת ציוד למסע", widthPx - 60, 70);
 
-  ctx.fillStyle = "#dcfce7";
+  ctx.fillStyle = "#D1FAE5";
   ctx.font = "22px Heebo, Arial, sans-serif";
   ctx.fillText(
-    "מומלץ לעבור על הרשימה ולסמן כל פריט בעת האריזה לתרמיל",
+    "סמנו כל פריט בעת האריזה לתרמיל לקראת 3 ימי הליכה ולינת שטח",
     widthPx - 60,
     114
   );
 
   // שורת פרטים אישיים למילוי
-  ctx.fillStyle = "#f8fafc";
+  ctx.fillStyle = "#F4F4F5";
   ctx.fillRect(50, 168, widthPx - 100, 58);
-  ctx.strokeStyle = "#cbd5e1";
+  ctx.strokeStyle = "#E4E4E7";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(50, 168, widthPx - 100, 58);
 
-  ctx.fillStyle = "#1e293b";
+  ctx.fillStyle = "#18181B";
   ctx.font = "bold 20px Heebo, Arial, sans-serif";
   ctx.fillText(
     "שם התלמיד/ה: ______________________     כיתה: ____________     תאריך יציאה: ____________",
@@ -255,31 +214,27 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
     205
   );
 
-  // תיבת הדגשה חשובה: אין להביא חטיפים / ממתקים
-  ctx.fillStyle = "#fef2f2";
+  // תיבת דגשי בטיחות (#FFDAD6 / #93000A)
+  ctx.fillStyle = "#FFDAD6";
   ctx.fillRect(50, 240, widthPx - 100, 48);
-  ctx.strokeStyle = "#fecaca";
+  ctx.strokeStyle = "#E4E4E7";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(50, 240, widthPx - 100, 48);
 
-  ctx.fillStyle = "#991b1b";
+  ctx.fillStyle = "#93000A";
   ctx.font = "bold 20px Heebo, Arial, sans-serif";
   ctx.fillText(
-    "שימו לב: אין להביא חטיפים / ממתקים למסע! כמו כן, אסור ללכת עם כפכפים (סנדלים בלבד ללילה).",
+    "דגשי בטיחות: אין להביא חטיפים / ממתקים למסע! בלילה מותר ללכת עם סנדלים בלבד (אסור כפכפים).",
     widthPx - 75,
     271
   );
 
-  // חלוקה לשני טורים ב-A4 (ימין ושמאל)
   const rightColCategories = [
     EQUIPMENT_CATEGORIES[0],
     EQUIPMENT_CATEGORIES[1],
     EQUIPMENT_CATEGORIES[4],
   ];
-  const leftColCategories = [
-    EQUIPMENT_CATEGORIES[2],
-    EQUIPMENT_CATEGORIES[3],
-  ];
+  const leftColCategories = [EQUIPMENT_CATEGORIES[2], EQUIPMENT_CATEGORIES[3]];
 
   const drawColumn = (
     categories: EquipmentCategory[],
@@ -289,15 +244,14 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
     let y = 312;
 
     for (const cat of categories) {
-      // רקע כותרת קטגוריה
-      ctx.fillStyle = "#f0fdf4";
+      ctx.fillStyle = "#F4F4F5";
       ctx.fillRect(rightEdgeX - colWidth, y, colWidth, 44);
-      ctx.strokeStyle = "#bbf7d0";
+      ctx.strokeStyle = "#E4E4E7";
       ctx.lineWidth = 1.5;
       ctx.strokeRect(rightEdgeX - colWidth, y, colWidth, 44);
 
-      ctx.fillStyle = "#14532d";
-      ctx.font = "bold 22px Heebo, Arial, sans-serif";
+      ctx.fillStyle = "#065F46";
+      ctx.font = "bold 22px Rubik, Heebo, Arial, sans-serif";
       ctx.fillText(cat.title, rightEdgeX - 16, y + 30);
 
       y += 72;
@@ -308,15 +262,14 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
         const boxX = rightEdgeX - 16 - boxSize;
         const boxY = y - 18;
 
-        // תיבת סימון
-        ctx.fillStyle = isChecked ? "#15803d" : "#ffffff";
+        ctx.fillStyle = isChecked ? "#065F46" : "#FFFFFF";
         ctx.fillRect(boxX, boxY, boxSize, boxSize);
-        ctx.strokeStyle = isChecked ? "#15803d" : "#64748b";
+        ctx.strokeStyle = isChecked ? "#065F46" : "#71717A";
         ctx.lineWidth = 2;
         ctx.strokeRect(boxX, boxY, boxSize, boxSize);
 
         if (isChecked) {
-          ctx.strokeStyle = "#ffffff";
+          ctx.strokeStyle = "#FFFFFF";
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.moveTo(boxX + 5, boxY + 11);
@@ -325,19 +278,11 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
           ctx.stroke();
         }
 
-        // שם הפריט
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#18181B";
         ctx.font = "bold 20px Heebo, Arial, sans-serif";
         ctx.fillText(item.label, boxX - 14, y);
 
-        if (item.note) {
-          y += 24;
-          ctx.fillStyle = "#64748b";
-          ctx.font = "16px Heebo, Arial, sans-serif";
-          ctx.fillText(`• ${item.note}`, boxX - 14, y);
-        }
-
-        y += 42;
+        y += 44;
       }
 
       y += 26;
@@ -347,19 +292,17 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
   drawColumn(rightColCategories, widthPx - 50, 555);
   drawColumn(leftColCategories, 605, 555);
 
-  // הערת שוליים תחתונה
-  ctx.fillStyle = "#f1f5f9";
+  ctx.fillStyle = "#F4F4F5";
   ctx.fillRect(50, heightPx - 95, widthPx - 100, 50);
-  ctx.fillStyle = "#475569";
+  ctx.fillStyle = "#52525B";
   ctx.font = "bold 18px Heebo, Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(
-    "מסע נירים • בקבוקי 1.5 ליטר (סה״כ 4.5 ליטר מים ליום) • תיק טיולים, שק שינה ומזרון שטח מקבלים מבית הספר.",
+    "מסע ניצן נירים • בקבוקי 1.5 ליטר (סה״כ 4.5 ליטר מים ליום) • תיק טיולים, שק שינה ומזרון שטח מקבלים מבית הספר.",
     widthPx / 2,
     heightPx - 63
   );
 
-  // המרת ה-Canvas לתמונת JPEG ובניית קובץ PDF 1.4 בינארי
   const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
   const base64Data = jpegDataUrl.split(",")[1];
   const binaryImg = atob(base64Data);
@@ -445,6 +388,85 @@ function generateAndDownloadEquipmentPdf(checkedIds: Set<string>) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
+function CategoryCard({
+  category,
+  checkedIds,
+  onToggle,
+}: {
+  category: EquipmentCategory;
+  checkedIds: Set<string>;
+  onToggle: (id: string) => void;
+}) {
+  const categoryCheckedCount = category.items.filter((i) =>
+    checkedIds.has(i.id)
+  ).length;
+
+  return (
+    <article className="p-gutter-lg rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-md">
+      <header className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+        <h2 className="font-title text-title-lg text-on-surface">
+          {category.title}
+        </h2>
+        <span className="px-2.5 py-1 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
+          {categoryCheckedCount} / {category.items.length}
+        </span>
+      </header>
+
+      <ul className="flex flex-col gap-gutter-xs m-0 p-0 list-none">
+        {category.items.map((item) => {
+          const isChecked = checkedIds.has(item.id);
+          const inputId = `equip-${item.id}`;
+
+          return (
+            <li key={item.id}>
+              <label
+                htmlFor={inputId}
+                className="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-xl hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer select-none"
+              >
+                <span className="flex items-center gap-gutter-sm min-w-0">
+                  <input
+                    id={inputId}
+                    name={item.id}
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={() => onToggle(item.id)}
+                    className="w-5 h-5 rounded accent-primary border-outline shrink-0 cursor-pointer"
+                  />
+                  <span
+                    className={`font-body text-body-md ${
+                      isChecked
+                        ? "line-through text-on-surface-variant"
+                        : "text-on-surface"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </span>
+
+                {item.badge === "חובה" && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0">
+                    חובה
+                  </span>
+                )}
+                {item.badge === "בטיחות" && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0">
+                    בטיחות
+                  </span>
+                )}
+                {item.badge === "מקבלים מבית הספר" && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary font-label text-label-sm shrink-0">
+                    מבית הספר
+                  </span>
+                )}
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </article>
+  );
+}
+
 export function EquipmentClient() {
   const allItemsCount = EQUIPMENT_CATEGORIES.reduce(
     (sum, cat) => sum + cat.items.length,
@@ -494,222 +516,133 @@ export function EquipmentClient() {
   const progressPercent = Math.round((packedCount / allItemsCount) * 100);
 
   return (
-    <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 flex-1">
-      <div className="max-w-7xl mx-auto flex flex-col gap-8">
-        {/* כותרת העמוד וכפתור הורדת ה-PDF */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex flex-col gap-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-brand-800 bg-brand-100/80 border border-brand-200 px-3.5 py-1 rounded-full w-fit">
-              <Backpack className="w-4 h-4 text-brand-700" />
-              <span>הכנה ליציאה לשטח – מסע נירים</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900">
+    <section className="py-gutter-lg sm:py-section px-4 sm:px-page-margin flex-1">
+      <div className="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+        {/* Page Header + Export Actions (Stitch _12) */}
+        <div className="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div className="flex flex-col gap-gutter-xs">
+            <h1 className="font-display text-display-lg-mobile sm:text-display-lg text-on-surface">
               רשימת ציוד למסע
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
-              עברו על הפריטים לפי הקטגוריות, סמנו מה כבר נארז, והורידו את
-              הרשימה המלאה כקובץ PDF מותאם להדפסה.
+            <p className="font-body text-body-md text-on-surface-variant">
+              סמנו מה כבר נארז בתרמיל והורידו גרסה מסודרת להדפסה
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 print:hidden">
+          <div className="flex items-center gap-gutter-sm print:hidden">
             <button
               type="button"
               onClick={handleDownloadPdf}
               disabled={isGeneratingPdf}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-brand-700 text-white hover:bg-brand-800 text-sm font-bold shadow-md shadow-brand-950/10 transition-all cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change cursor-pointer disabled:opacity-60"
             >
               {isGeneratingPdf ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <Download className="w-4 h-4" />
               )}
-              <span>
-                {isGeneratingPdf ? "מכין קובץ PDF..." : "הורדת רשימת ציוד (PDF)"}
-              </span>
+              <span>{isGeneratingPdf ? "מכין PDF..." : "הורדת PDF"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white text-slate-700 hover:text-brand-800 hover:border-brand-300 border border-slate-200 text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>הדפסה</span>
             </button>
-
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white text-slate-700 hover:text-brand-800 hover:border-brand-300 border border-slate-200 text-sm font-semibold shadow-xs transition-colors no-underline"
-            >
-              <ArrowRight className="w-4 h-4" />
-              <span>חזרה</span>
-            </Link>
           </div>
         </div>
 
-        {/* הנחיה חשובה: איסור חטיפים/ממתקים וכפכפים */}
-        <div className="rounded-2xl bg-red-50/90 border border-red-200 p-4 flex items-center gap-3 text-red-900 shadow-xs">
-          <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
-          <div className="text-xs sm:text-sm font-bold">
-            דגשים חשובים למסע:{" "}
-            <span className="underline">אין להביא חטיפים / ממתקים</span>. כמו
-            כן, בלילה מותר ללכת עם סנדלים בלבד (אסור ללכת עם כפכפים).
-          </div>
-        </div>
-
-        {/* סרגל התקדמות אריזה אינטראקטיבי */}
-        <div className="rounded-3xl bg-white border border-brand-200/80 p-5 sm:p-6 shadow-xs flex flex-col gap-4 print:hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-extrabold text-slate-900">
-                  מעקב אריזה לתרמיל: {packedCount} מתוך {allItemsCount} פריטים
-                  סומנו ({progressPercent}%)
-                </h2>
-                <p className="text-xs text-slate-500">
-                  הסימונים שלכם יופיעו גם בקובץ ה-PDF שתורידו!
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={checkAll}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 transition-colors cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>סמן הכל</span>
-              </button>
-              <button
-                type="button"
-                onClick={clearAll}
-                disabled={packedCount === 0}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>אפס סימונים</span>
-              </button>
+        {/* Safety Note + Gradient Progress Row (Stitch _12) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <div className="lg:col-span-5 p-gutter-md rounded-2xl bg-error-container border border-outline-variant flex items-start gap-gutter-sm">
+            <AlertTriangle className="w-5 h-5 text-on-error-container shrink-0 mt-0.5" />
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-title text-title-md text-on-error-container">
+                דגשי בטיחות
+              </span>
+              <p className="font-body text-body-md text-on-error-container">
+                אין להביא חטיפים או ממתקים. בלילה מותר ללכת עם סנדלים בלבד
+                (אסור כפכפים).
+              </p>
             </div>
           </div>
 
-          <div
-            role="progressbar"
-            aria-valuenow={progressPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="אחוז פריטי הציוד שנארזו"
-            className="w-full h-3 rounded-full bg-slate-100 overflow-clip border border-slate-200/80"
-          >
+          <div className="lg:col-span-7 p-gutter-md rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-gutter-md print:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span className="font-title text-title-md text-on-surface tabular-nums">
+                מעקב אריזה: {packedCount} מתוך {allItemsCount} פריטים (
+                {progressPercent}%)
+              </span>
+              <div className="flex items-center gap-gutter-xs">
+                <button
+                  type="button"
+                  onClick={checkAll}
+                  className="px-gutter-md py-1 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer"
+                >
+                  סימון הכל
+                </button>
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  disabled={packedCount === 0}
+                  className="px-gutter-md py-1 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-40 cursor-pointer"
+                >
+                  איפוס
+                </button>
+              </div>
+            </div>
+
             <div
-              className="h-full bg-brand-600 transition-all duration-300 rounded-full"
-              style={{ width: `${progressPercent}%` }}
+              role="progressbar"
+              aria-valuenow={progressPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="אחוז פריטי הציוד שנארזו"
+              className="w-full h-3 rounded-full bg-surface-container-low overflow-hidden"
+            >
+              <div
+                className="h-full bg-gradient-to-l from-primary to-secondary rounded-full transition-all duration-state-change"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Categories Grid (Stitch _12 balanced 2-column grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+          <CategoryCard
+            category={EQUIPMENT_CATEGORIES[0]}
+            checkedIds={checkedIds}
+            onToggle={toggleItem}
+          />
+
+          <div className="flex flex-col gap-gutter-lg">
+            <CategoryCard
+              category={EQUIPMENT_CATEGORIES[1]}
+              checkedIds={checkedIds}
+              onToggle={toggleItem}
+            />
+            <CategoryCard
+              category={EQUIPMENT_CATEGORIES[2]}
+              checkedIds={checkedIds}
+              onToggle={toggleItem}
             />
           </div>
-        </div>
 
-        {/* רשת קטגוריות הציוד */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {EQUIPMENT_CATEGORIES.map((category) => {
-            const categoryCheckedCount = category.items.filter((i) =>
-              checkedIds.has(i.id)
-            ).length;
+          <CategoryCard
+            category={EQUIPMENT_CATEGORIES[3]}
+            checkedIds={checkedIds}
+            onToggle={toggleItem}
+          />
 
-            return (
-              <article
-                key={category.id}
-                className="rounded-3xl bg-white border border-slate-200/90 shadow-xs p-6 flex flex-col gap-5"
-              >
-                <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-brand-700 text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <CategoryIcon name={category.iconName} />
-                    </div>
-                    <div>
-                      <h2 className="text-lg font-extrabold text-slate-900">
-                        {category.title}
-                      </h2>
-                      <p className="text-xs text-slate-500">
-                        {category.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200 shrink-0">
-                    {categoryCheckedCount} / {category.items.length}
-                  </span>
-                </div>
-
-                <ul className="flex flex-col gap-2.5 m-0 p-0 list-none">
-                  {category.items.map((item) => {
-                    const isChecked = checkedIds.has(item.id);
-                    const inputId = `equip-${item.id}`;
-
-                    return (
-                      <li key={item.id}>
-                        <label
-                          htmlFor={inputId}
-                          className={`flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
-                            isChecked
-                              ? "bg-brand-50/70 border-brand-300 text-slate-700"
-                              : "bg-slate-50/60 border-slate-200/80 hover:border-brand-300 hover:bg-white text-slate-900"
-                          }`}
-                        >
-                          <input
-                            id={inputId}
-                            name={item.id}
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggleItem(item.id)}
-                            className="mt-0.5 w-5 h-5 rounded accent-brand-700 shrink-0 cursor-pointer"
-                          />
-
-                          <div className="flex flex-col gap-0.5 flex-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span
-                                className={`text-sm font-bold ${
-                                  isChecked
-                                    ? "line-through text-slate-500"
-                                    : "text-slate-900"
-                                }`}
-                              >
-                                {item.label}
-                              </span>
-                              {item.badge === "חובה" && (
-                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
-                                  חובה
-                                </span>
-                              )}
-                              {item.badge === "מקבלים מבית הספר" && (
-                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-                                  מקבלים מבית הספר
-                                </span>
-                              )}
-                              {item.badge === "חשוב" && (
-                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200">
-                                  דגש בטיחות
-                                </span>
-                              )}
-                            </div>
-
-                            {item.note && (
-                              <span className="text-xs text-slate-500">
-                                {item.note}
-                              </span>
-                            )}
-                          </div>
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </article>
-            );
-          })}
+          <CategoryCard
+            category={EQUIPMENT_CATEGORIES[4]}
+            checkedIds={checkedIds}
+            onToggle={toggleItem}
+          />
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useUser } from "@clerk/nextjs";
+import { Show, useUser } from "@clerk/nextjs";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import {
@@ -9,6 +9,7 @@ import {
   Check,
   Clock,
   EyeOff,
+  Footprints,
   Loader2,
   MapPin,
   Pencil,
@@ -45,7 +46,82 @@ function calculateTimeLeft(dateStr: string, timeStr: string): TimeLeft {
 function formatHebrewDate(dateStr: string): string {
   const parts = dateStr.split("-");
   if (parts.length !== 3) return dateStr;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+
+/**
+ * תגית סטטוס דינמית בראש ה-Hero המציגה את יעד המסע הבא מתוך Convex
+ * (או ברירת מחדל כאשר הספירה לאחור מוסתרת).
+ */
+function LiveHeroStatusBadge() {
+  const settings = useQuery(api.settings.getNextTripSettings, {});
+  const text =
+    settings && !settings.hideCountdown && settings.location
+      ? `המסע הבא • ${settings.location}`
+      : "פורטל מסע ניצן נירים • תוכנית המסעות";
+
+  return (
+    <span
+      role="status"
+      className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container"
+    >
+      <Footprints className="w-3.5 h-3.5 text-secondary shrink-0" />
+      <span className="font-label text-label-sm">{text}</span>
+    </span>
+  );
+}
+
+export function HeroStatusBadge({
+  isConvexReady,
+}: {
+  isConvexReady: boolean;
+}) {
+  if (!isConvexReady) {
+    return (
+      <span
+        role="status"
+        className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container"
+      >
+        <Footprints className="w-3.5 h-3.5 text-secondary shrink-0" />
+        <span className="font-label text-label-sm">
+          תוכנית המסעות
+        </span>
+      </span>
+    );
+  }
+
+  return <LiveHeroStatusBadge />;
+}
+
+/**
+ * תמונת ה-Hero מוצגת למבקרים שטרם התחברו (במובייל בראש הדף לפי design/new/html.htm,
+ * ובדסקטופ מעל כרטיס ההתחברות לפי design/stitch_/_2/code.html).
+ */
+export function HeroSignedOutPhoto({
+  isClerkReady,
+  className = "",
+}: {
+  isClerkReady: boolean;
+  className?: string;
+}) {
+  const figure = (
+    <div
+      className={`rounded-2xl overflow-hidden border border-outline-variant bg-surface-container ${className}`}
+    >
+      <img
+        src="/images/hero-trek.jpg"
+        alt="תלמידי מסע ניצן נירים צועדים יחד בשביל בשטח"
+        fetchPriority="high"
+        className="w-full aspect-video object-cover object-[50%_75%] block"
+      />
+    </div>
+  );
+
+  if (!isClerkReady) {
+    return figure;
+  }
+
+  return <Show when="signed-out">{figure}</Show>;
 }
 
 function LiveNextTripCountdown({ isClerkReady }: { isClerkReady: boolean }) {
@@ -64,7 +140,10 @@ function LiveNextTripCountdown({ isClerkReady }: { isClerkReady: boolean }) {
 function AdminCheckWrapper({
   children,
 }: {
-  children: (adminProps: { isAdmin: boolean; clerkId: string | null }) => React.ReactNode;
+  children: (adminProps: {
+    isAdmin: boolean;
+    clerkId: string | null;
+  }) => React.ReactNode;
 }) {
   const { user, isLoaded } = useUser();
   const currentUser = useQuery(
@@ -207,7 +286,9 @@ function CountdownPresentation({
     setSaveError(null);
 
     if (!editHide && (!editDate.trim() || !editLocation.trim())) {
-      setSaveError("נא להזין תאריך ומקום למסע הבא (או לסמן הסתרת ספירה לאחור).");
+      setSaveError(
+        "נא להזין תאריך ומקום למסע הבא (או לסמן הסתרת ספירה לאחור)."
+      );
       return;
     }
 
@@ -230,17 +311,15 @@ function CountdownPresentation({
     }
   };
 
-  // אם האדמין סימן להסתיר את הספירה לאחור:
-  // משתמש רגיל לא רואה כלום, ואדמין רואה תיבת ניהול קטנה כדי שיוכל להחזיר או לערוך.
   if (settings.hideCountdown && !isEditing) {
     if (!isAdmin) {
       return null;
     }
 
     return (
-      <div className="rounded-2xl bg-purple-50/90 border border-purple-200 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-purple-950 shadow-xs">
+      <div className="rounded-2xl bg-secondary-container/70 border border-secondary/20 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-on-secondary-container">
         <div className="flex items-center gap-2.5">
-          <EyeOff className="w-4 h-4 text-purple-700 shrink-0" />
+          <EyeOff className="w-4 h-4 text-secondary shrink-0" />
           <span className="font-bold">
             הספירה לאחור למסע הבא מוסתרת כעת מהמשתמשים (מוצג לאדמין בלבד)
           </span>
@@ -257,7 +336,7 @@ function CountdownPresentation({
               checked={settings.hideCountdown}
               disabled={isSaving}
               onChange={(e) => handleQuickToggleHide(e.target.checked)}
-              className="w-4 h-4 rounded accent-purple-700 cursor-pointer"
+              className="w-4 h-4 rounded accent-secondary cursor-pointer"
             />
             <span>הסתר ספירה לאחור</span>
           </label>
@@ -265,7 +344,7 @@ function CountdownPresentation({
           <button
             type="button"
             onClick={openEditor}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-700 text-white hover:bg-purple-800 font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary text-on-secondary hover:opacity-90 font-bold transition-opacity cursor-pointer"
           >
             <Pencil className="w-3.5 h-3.5" />
             <span>הגדרת המסע הבא</span>
@@ -276,105 +355,119 @@ function CountdownPresentation({
   }
 
   return (
-    <div className="rounded-3xl bg-white/95 backdrop-blur-md border-2 border-brand-600/20 p-5 sm:p-6 shadow-lg shadow-brand-950/5 flex flex-col gap-4">
-      {/* כותרת הספירה לאחור + מיקום ותאריך */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-800 bg-brand-100/90 px-3 py-1 rounded-full border border-brand-200 w-fit">
-            <Timer className="w-3.5 h-3.5 text-brand-700" />
-            <span>הספירה לאחור למסע הבא</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs sm:text-sm text-slate-700">
-            <span className="inline-flex items-center gap-1.5 font-extrabold text-slate-900">
-              <MapPin className="w-4 h-4 text-brand-700 shrink-0" />
-              <span>מקום: {settings.location}</span>
-            </span>
-
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-              <Calendar className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>תאריך: {formatHebrewDate(settings.date)}</span>
-            </span>
-
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-              <Clock className="w-4 h-4 text-brand-700 shrink-0" />
-              <span>שעה: {settings.time}</span>
+    <div className="p-gutter-md sm:p-gutter-lg rounded-2xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+      {/* כותרת הספירה לאחור — קומפקטי במובייל (design/new/html.htm) ומורחב בדסקטופ */}
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-gutter-xs sm:gap-gutter-sm border-b border-outline-variant pb-gutter-sm sm:pb-gutter-md">
+        <div className="flex items-center justify-between gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm">
+            <Timer className="w-4 h-4 sm:w-5 sm:h-5 text-secondary shrink-0 hidden sm:block" />
+            <span className="font-title text-title-md text-on-surface">
+              הספירה לאחור למסע הקרוב
             </span>
           </div>
+
+          {isAdmin && !isEditing && (
+            <button
+              type="button"
+              onClick={openEditor}
+              className="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm cursor-pointer"
+            >
+              <Pencil className="w-3 h-3" />
+              <span>עדכון</span>
+            </button>
+          )}
         </div>
 
-        {isAdmin && !isEditing && (
-          <button
-            type="button"
-            onClick={openEditor}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            <span>עדכון המסע הבא (אדמין)</span>
-          </button>
-        )}
+        {/* Mobile single-line meta (exact design/new/html.htm) */}
+        <span className="sm:hidden font-label text-label-sm text-on-surface-variant tabular-nums">
+          {settings.location} • {formatHebrewDate(settings.date)} •{" "}
+          {settings.time}
+        </span>
+
+        {/* Desktop meta with icons */}
+        <div className="hidden sm:flex flex-wrap items-center gap-gutter-md font-label text-label-lg text-on-surface-variant tabular-nums">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-secondary shrink-0" />
+            <span className="text-on-surface">{settings.location}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-primary shrink-0" />
+            <span>
+              {formatHebrewDate(settings.date)} • {settings.time}
+            </span>
+          </span>
+
+          {isAdmin && !isEditing && (
+            <button
+              type="button"
+              onClick={openEditor}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container hover:opacity-90 text-label-sm font-label transition-opacity cursor-pointer"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              <span>עדכון (אדמין)</span>
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* קוביות הספירה לאחור */}
+      {/* קוביות הספירה לאחור — תמיד 4 טורים (design/new/html.htm) */}
       {timeLeft && !timeLeft.isPast ? (
         <div
           dir="rtl"
-          className="grid grid-cols-4 gap-2.5 sm:gap-3 pt-1"
+          className="grid grid-cols-4 gap-gutter-sm sm:gap-gutter-md"
           aria-label="זמן שנותר עד המסע הבא"
         >
-          <div className="rounded-2xl bg-brand-700 text-white p-3 text-center flex flex-col items-center justify-center shadow-xs">
-            <span className="text-2xl sm:text-3xl font-extrabold leading-none tabular-nums">
+          <div className="p-gutter-sm sm:p-gutter-md rounded-xl bg-primary text-on-primary flex flex-col items-center gap-0.5 sm:gap-gutter-xs">
+            <span className="font-mono text-title-lg sm:text-mono-md tabular-nums">
               {timeLeft.days}
             </span>
-            <span className="text-[11px] sm:text-xs font-medium text-brand-100 mt-1">
+            <span className="font-label text-label-sm text-on-primary-container">
               ימים
             </span>
           </div>
 
-          <div className="rounded-2xl bg-brand-50 border border-brand-200 text-slate-900 p-3 text-center flex flex-col items-center justify-center">
-            <span className="text-2xl sm:text-3xl font-extrabold leading-none text-brand-800 tabular-nums">
+          <div className="p-gutter-sm sm:p-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col items-center gap-0.5 sm:gap-gutter-xs">
+            <span className="font-mono text-title-lg sm:text-mono-md text-on-surface tabular-nums">
               {String(timeLeft.hours).padStart(2, "0")}
             </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">
+            <span className="font-label text-label-sm text-on-surface-variant">
               שעות
             </span>
           </div>
 
-          <div className="rounded-2xl bg-brand-50 border border-brand-200 text-slate-900 p-3 text-center flex flex-col items-center justify-center">
-            <span className="text-2xl sm:text-3xl font-extrabold leading-none text-brand-800 tabular-nums">
+          <div className="p-gutter-sm sm:p-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col items-center gap-0.5 sm:gap-gutter-xs">
+            <span className="font-mono text-title-lg sm:text-mono-md text-on-surface tabular-nums">
               {String(timeLeft.minutes).padStart(2, "0")}
             </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">
+            <span className="font-label text-label-sm text-on-surface-variant">
               דקות
             </span>
           </div>
 
-          <div className="rounded-2xl bg-sand-100 border border-sand-300 text-slate-900 p-3 text-center flex flex-col items-center justify-center">
-            <span className="text-2xl sm:text-3xl font-extrabold leading-none text-amber-800 tabular-nums">
+          <div className="p-gutter-sm sm:p-gutter-md rounded-xl bg-secondary-container text-on-secondary-container flex flex-col items-center gap-0.5 sm:gap-gutter-xs">
+            <span className="font-mono text-title-lg sm:text-mono-md tabular-nums">
               {String(timeLeft.seconds).padStart(2, "0")}
             </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">
-              שניות
-            </span>
+            <span className="font-label text-label-sm">שניות</span>
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-brand-50 border border-brand-200 p-3.5 text-center text-sm font-bold text-brand-900">
+        <div className="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-md text-center font-title text-title-md text-primary">
           המסע יצא לדרך! מאחלים מסע מוצלח ובטוח לכל המשתתפים.
         </div>
       )}
 
       {/* צ'קבוקס מהיר לאדמין להסתרת הספירה לאחור */}
       {isAdmin && !isEditing && (
-        <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-600">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-purple-800">
+        <div className="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 text-label-sm text-on-surface-variant">
+          <span className="inline-flex items-center gap-1.5 font-label text-secondary">
             <Shield className="w-3.5 h-3.5" />
             <span>שליטת אדמין:</span>
           </span>
 
           <label
             htmlFor="hero-quick-hide-countdown"
-            className="inline-flex items-center gap-2 font-semibold text-slate-700 hover:text-slate-900 cursor-pointer select-none"
+            className="inline-flex items-center gap-2 font-label text-on-surface hover:text-primary cursor-pointer select-none"
           >
             <input
               id="hero-quick-hide-countdown"
@@ -382,7 +475,7 @@ function CountdownPresentation({
               checked={settings.hideCountdown}
               disabled={isSaving}
               onChange={(e) => handleQuickToggleHide(e.target.checked)}
-              className="w-4 h-4 rounded accent-brand-700 cursor-pointer"
+              className="w-4 h-4 rounded accent-primary cursor-pointer"
             />
             <span>הסתר את הספירה לאחור (אם עדיין לא נקבע המסע הבא)</span>
           </label>
@@ -395,17 +488,17 @@ function CountdownPresentation({
           action="/settings/next-trip"
           method="POST"
           onSubmit={handleSaveForm}
-          className="pt-4 border-t border-slate-200 flex flex-col gap-3.5 bg-slate-50/80 p-4 rounded-2xl"
+          className="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md bg-surface-container-lowest p-gutter-md rounded-xl border"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold text-purple-900 flex items-center gap-1.5">
-              <Shield className="w-4 h-4 text-purple-700" />
+            <span className="text-label-lg font-label text-secondary flex items-center gap-1.5">
+              <Shield className="w-4 h-4" />
               <span>עריכת פרטי המסע הבא (אדמין)</span>
             </span>
             <button
               type="button"
               onClick={() => setIsEditing(false)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1 text-label-sm font-label text-on-surface-variant hover:text-on-surface cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               <span>סגור</span>
@@ -416,7 +509,7 @@ function CountdownPresentation({
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="next-trip-date"
-                className="text-xs font-bold text-slate-800"
+                className="text-label-sm font-label text-on-surface"
               >
                 תאריך המסע הבא
               </label>
@@ -426,31 +519,34 @@ function CountdownPresentation({
                 type="date"
                 value={editDate}
                 onChange={(e) => setEditDate(e.target.value)}
-                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                className="min-h-[44px] rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="next-trip-time"
-                className="text-xs font-bold text-slate-800"
+                className="text-label-sm font-label text-on-surface"
               >
                 שעת יציאה
               </label>
-              <input
-                id="next-trip-time"
-                name="time"
-                type="time"
-                value={editTime}
-                onChange={(e) => setEditTime(e.target.value)}
-                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
-              />
+              <div className="relative flex items-center">
+                <Clock className="w-4 h-4 text-on-surface-variant absolute start-3 pointer-events-none" />
+                <input
+                  id="next-trip-time"
+                  name="time"
+                  type="time"
+                  value={editTime}
+                  onChange={(e) => setEditTime(e.target.value)}
+                  className="w-full min-h-[44px] rounded-xl border border-outline-variant bg-surface ps-9 pe-3 py-2 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
             </div>
 
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="next-trip-location"
-                className="text-xs font-bold text-slate-800"
+                className="text-label-sm font-label text-on-surface"
               >
                 מקום המסע
               </label>
@@ -460,15 +556,15 @@ function CountdownPresentation({
                 type="text"
                 value={editLocation}
                 onChange={(e) => setEditLocation(e.target.value)}
-                placeholder="למשל: הרי יהודה – נס הרים"
-                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                placeholder="למשל: הרי אילת"
+                className="min-h-[44px] rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
 
           <label
             htmlFor="next-trip-hide-checkbox"
-            className="inline-flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 cursor-pointer select-none"
+            className="inline-flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low border border-outline-variant text-label-sm font-label text-on-surface cursor-pointer select-none"
           >
             <input
               id="next-trip-hide-checkbox"
@@ -476,7 +572,7 @@ function CountdownPresentation({
               type="checkbox"
               checked={editHide}
               onChange={(e) => setEditHide(e.target.checked)}
-              className="w-4 h-4 rounded accent-brand-700 cursor-pointer"
+              className="w-4 h-4 rounded accent-primary cursor-pointer"
             />
             <span>
               הסתר את הספירה לאחור מהאתר (סמנו אם עדיין לא נקבע המסע הבא)
@@ -486,7 +582,7 @@ function CountdownPresentation({
           {saveError && (
             <p
               role="alert"
-              className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5"
+              className="text-label-sm font-label text-on-error-container bg-error-container rounded-xl p-3"
             >
               {saveError}
             </p>
@@ -496,7 +592,7 @@ function CountdownPresentation({
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-700 text-white hover:bg-brand-800 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container text-label-lg font-label transition-colors duration-state-change disabled:opacity-50 cursor-pointer"
             >
               {isSaving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -1,41 +1,54 @@
 import React from "react";
+import Link from "next/link";
 import { isClerkConfigured } from "@/lib/clerk-config";
 import { isConvexConfigured } from "@/lib/convex-config";
 import { Navbar } from "@/components/Navbar";
 import { ClerkAuthSection } from "@/components/ClerkAuthSection";
-import { NextTripCountdown } from "@/components/NextTripCountdown";
+import {
+  HeroSignedOutPhoto,
+  HeroStatusBadge,
+  NextTripCountdown,
+} from "@/components/NextTripCountdown";
 import { AdminUsersTable } from "@/components/AdminUsersTable";
 import { TripsAndRostersSection } from "@/components/TripsAndRostersSection";
-import {
-  Calendar,
-  Compass,
-  HeartHandshake,
-  MapPin,
-  Mountain,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, Backpack, Camera, GraduationCap } from "lucide-react";
 
-const highlights = [
+const portalCards = [
   {
-    icon: MapPin,
-    title: "מסלולים ותחנות בשטח",
+    href: "/equipment",
+    icon: Backpack,
+    iconBoxClass: "bg-secondary-container text-on-secondary-container",
+    meta: "23 פריטים • מוכן להדפסה",
+    mobileSubtitle: "23 פריטים חיוניים • דגשי בטיחות",
+    metaClass: "text-secondary",
+    title: "רשימת ציוד למסע",
     description:
-      "צפייה בתוכנית המסע, מפות אינטראקטיביות, נקודות ציון ולוחות זמנים מעודכנים לכל יום.",
-    tag: "ניווט ושטח",
+      "מעקב אריזה ל-3 ימי הליכה ולינת שטח, דגשי בטיחות וציוד שמקבלים מבית הספר — כולל הורדת PDF.",
+    cta: "לפתיחת הרשימה",
   },
   {
-    icon: Users,
-    title: "הקבוצה והצוות שלך",
+    href: "/classes",
+    icon: GraduationCap,
+    iconBoxClass: "bg-surface-container text-primary",
+    meta: "שכבות ט׳–י״ב",
+    mobileSubtitle: "שכבות ט׳–י״ב ומחנכים מלווים",
+    metaClass: "text-on-surface-variant",
+    title: "הכיתות שלנו",
     description:
-      "חיבור ישיר לחברי הקבוצה, למדריכים ולאנשי הצוות המלווים את המסע לאורך כל הדרך.",
-    tag: "קהילה",
+      "היכרות עם המחנכים המלווים, רשימת התלמידים, ממוצעי ק״מ וגובה טיפוס מצטבר של כל כיתה.",
+    cta: "לצפייה בכיתות",
   },
   {
-    icon: Calendar,
-    title: "הכנה, ציוד ועדכונים",
+    href: "/gallery",
+    icon: Camera,
+    iconBoxClass: "bg-surface-container text-primary",
+    meta: "רגעים מהשטח",
+    mobileSubtitle: "רגעים מהשטח שצולמו ע״י התלמידים",
+    metaClass: "text-on-surface-variant",
+    title: "גלריית תמונות מהמסעות",
     description:
-      "רשימות ציוד מותאמות, טפסים דיגיטליים, הדרכות בטיחות והודעות בזמן אמת.",
-    tag: "לוגיסטיקה",
+      "תמונות מטיולי השטח שצולמו על ידי התלמידים (עד 5 תמונות לטיול) ואושרו על ידי המורים המלווים.",
+    cta: "לגלריית המסעות",
   },
 ];
 
@@ -44,91 +57,51 @@ export default function HomePage() {
   const convexReady = isConvexConfigured();
 
   return (
-    <div className="min-h-dvh flex flex-col bg-gradient-to-b from-sand-50 via-white to-brand-50/40">
+    <div className="min-h-dvh flex flex-col bg-surface">
       <Navbar isConfigured={configured} />
 
       <main className="flex-1 flex flex-col justify-between">
-        {/* Hero & Welcome Auth Section */}
+        {/* Hero & Portal Entry — Mobile flow matches design/new/html.htm (Photo -> Title -> Login -> Countdown), Desktop 2-col matches Stitch _2 / _4 */}
         <section
           id="about"
-          className="relative overflow-clip py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8"
+          className="max-w-6xl w-full mx-auto px-gutter-md sm:px-page-margin pt-gutter-md pb-gutter-xl sm:py-section"
         >
-          {/* Decorative background glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 start-1/4 w-96 h-96 rounded-full bg-brand-200/35 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 end-10 w-80 h-80 rounded-full bg-sand-300/40 blur-3xl"
-          />
-
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Hero Content (Right side in RTL) */}
-            <div className="lg:col-span-7 flex flex-col gap-6 text-start">
-              <div className="badge-list">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-100/80 text-brand-900 text-xs font-semibold border border-brand-200">
-                  <Mountain className="w-3.5 h-3.5 text-brand-700" />
-                  <span>פורטל מסע נירים החדש</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sand-200/70 text-slate-800 text-xs font-medium border border-sand-300">
-                  <HeartHandshake className="w-3.5 h-3.5 text-amber-700" />
-                  <span>מותאם לנייד, טאבלט ומחשב</span>
-                </span>
-              </div>
-
-              <h1 className="hero-title font-extrabold text-slate-900">
-                יוצאים לדרך משותפת ב
-                <span className="text-brand-700 underline decoration-brand-300/70 decoration-wavy decoration-2 underline-offset-8">
-                  מסע נירים
-                </span>
-              </h1>
-
-              <p className="hero-subtitle text-slate-600 max-w-2xl">
-                ברוכים הבאים לבית הדיגיטלי של מסע נירים. כאן תמצאו את כל המידע
-                לקראת המסע ובמהלכו – מסלולים, הכנות, עדכוני צוות וחיבור לקהילה.
-                התחברו באמצעות חשבון Google שלכם כדי להיכנס לאזור האישי.
-              </p>
-
-              {/* ספירה לאחור למסע הבא (מנוהל ע"י האדמין, ניתן להסתרה בצ'קבוקס) */}
-              <NextTripCountdown
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-x-gutter-xl lg:gap-y-gutter-lg items-start">
+            {/* 1. Hero Photo (mobile only, signed-out) + Badge + Title + Subtitle */}
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 flex flex-col gap-gutter-md text-start">
+              <HeroSignedOutPhoto
                 isClerkReady={configured}
-                isConvexReady={convexReady}
+                className="lg:hidden"
               />
 
-              {/* Visual Stats / Pillars */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg pt-2">
-                <div className="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs">
-                  <p className="text-xl sm:text-2xl font-extrabold text-brand-700">
-                    100%
-                  </p>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    רספונסיבי לשטח
-                  </p>
+              <div className="flex flex-col gap-gutter-sm lg:gap-gutter-md">
+                <div>
+                  <HeroStatusBadge isConvexReady={convexReady} />
                 </div>
-                <div className="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs">
-                  <p className="text-xl sm:text-2xl font-extrabold text-brand-700">
-                    Google
-                  </p>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    כניסה מהירה ב-Clerk
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs">
-                  <p className="text-xl sm:text-2xl font-extrabold text-brand-700">
-                    24/7
-                  </p>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    זמינות ועדכונים
-                  </p>
-                </div>
+
+                <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                  יוצאים למסע בניצן נירים
+                </h1>
               </div>
             </div>
 
-            {/* Authentication Card (Left side in RTL) */}
-            <div className="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none">
+            {/* 2. Login / Profile Card (Comes directly after Title on mobile, and fills Left Column on desktop with Photo above it!) */}
+            <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full flex flex-col gap-gutter-lg">
+              <HeroSignedOutPhoto
+                isClerkReady={configured}
+                className="hidden lg:block"
+              />
+              
               <ClerkAuthSection
                 isConfigured={configured}
+                isConvexReady={convexReady}
+              />
+            </div>
+
+            {/* 3. Next Trek Countdown (Comes right below Login Card on mobile, and below Title on desktop!) */}
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
+              <NextTripCountdown
+                isClerkReady={configured}
                 isConvexReady={convexReady}
               />
             </div>
@@ -147,49 +120,92 @@ export default function HomePage() {
           isConvexReady={convexReady}
         />
 
-        {/* Responsive Subgrid Features Section */}
+        {/* Public Portal Quick Links — Compact rows on mobile (design/new/html.htm) & 3-col cards on desktop */}
         <section
           id="features"
-          className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white/60 border-t border-slate-200/70"
+          className="md:bg-surface-container-low md:border-t md:border-outline-variant pb-gutter-xl md:py-section px-gutter-md sm:px-page-margin"
         >
-          <div className="max-w-7xl mx-auto flex flex-col gap-8">
-            <div className="flex flex-col gap-2 text-start max-w-xl">
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                כל מה שמחכה לכם לאחר ההתחברות
+          <div className="max-w-6xl mx-auto flex flex-col gap-gutter-md md:gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-xs text-start max-w-xl">
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                היערכות למסע הקרוב
               </h2>
-              <p className="text-sm text-slate-600">
-                ממשק מותאם אישית לחניכים, מדריכים ובוגרי המסע מכל מכשיר.
+              <p className="hidden md:block font-body text-body-md text-on-surface-variant text-pretty">
+                מידע פתוח לתלמידים, מורים והורים — מרשימת הציוד ועד כיתות
+                וגלריית השטח.
               </p>
             </div>
 
-            <div className="features-grid">
-              {highlights.map((item) => {
+            {/* Mobile Compact Quick Link Rows (matches design/new/html.htm lines 223-265) */}
+            <div className="flex flex-col gap-gutter-md md:hidden">
+              {portalCards.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <article key={item.title} className="feature-card">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center border border-brand-100">
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="flex items-center justify-between gap-gutter-md p-gutter-md rounded-2xl bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change no-underline"
+                  >
+                    <div className="flex items-center gap-gutter-md min-w-0">
+                      <span
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.iconBoxClass}`}
+                      >
                         <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-sand-100 text-slate-700 border border-sand-200">
-                        {item.tag}
                       </span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-title text-title-md text-on-surface">
+                          {item.title}
+                        </span>
+                        <span className="font-label text-label-sm text-on-surface-variant">
+                          {item.mobileSubtitle}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowLeft className="w-5 h-5 text-primary shrink-0" />
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Desktop 3-Column Interactive Cards */}
+            <div className="hidden md:grid md:grid-cols-3 gap-gutter-lg items-stretch">
+              {portalCards.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-2xl bg-surface-container-lowest border border-outline-variant hover:bg-surface-container transition-colors duration-state-change no-underline group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    <div className="flex flex-col gap-gutter-md">
+                      <header className="flex items-center justify-between gap-gutter-sm">
+                        <span
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.iconBoxClass}`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <span
+                          className={`font-label text-label-sm ${item.metaClass}`}
+                        >
+                          {item.meta}
+                        </span>
+                      </header>
+
+                      <div className="flex flex-col gap-gutter-xs">
+                        <h3 className="font-title text-title-lg text-on-surface">
+                          {item.title}
+                        </h3>
+                        <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="flex flex-col gap-1.5 pt-2">
-                      <h3 className="text-base font-bold text-slate-900">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {item.description}
-                      </p>
+                    <div className="flex items-center gap-1.5 font-label text-label-lg text-primary pt-gutter-sm border-t border-outline-variant">
+                      <span>{item.cta}</span>
+                      <ArrowLeft className="w-4 h-4 transition-transform duration-state-change group-hover:-translate-x-1" />
                     </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-medium text-brand-700">
-                      <Compass className="w-3.5 h-3.5" />
-                      <span>זמין מיד לאחר כניסה</span>
-                    </div>
-                  </article>
+                  </Link>
                 );
               })}
             </div>
@@ -197,16 +213,43 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Footer */}
+      {/* Footer — Centered mobile stack (design/new/html.htm) & horizontal desktop bar */}
       <footer
         id="contact"
-        className="border-t border-slate-200/80 bg-sand-50 py-6 px-4 sm:px-6 lg:px-8 text-xs text-slate-500"
+        className="border-t border-outline-variant bg-surface-container-low px-gutter-md sm:px-page-margin py-gutter-lg"
       >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-medium text-slate-700">
-            © {new Date().getFullYear()} מסע נירים – כל הזכויות שמורות.
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:justify-between gap-gutter-xs md:gap-gutter-md text-center md:text-start">
+          <p className="font-label text-label-sm text-on-surface-variant">
+            © {new Date().getFullYear()} תיכון ניצן נירים 
           </p>
-          <p>נבנה באמצעות Next.js, Tailwind CSS ואימות Clerk Google OAuth</p>
+
+          <a
+            href="#about"
+            className="md:hidden font-label text-label-sm text-secondary underline underline-offset-4"
+          >
+            תמיכה וקשר לצוות
+          </a>
+
+          <div className="hidden md:flex items-center gap-gutter-lg font-label text-label-sm text-on-surface-variant">
+            <Link
+              href="/equipment"
+              className="hover:text-primary transition-colors duration-state-change no-underline"
+            >
+              רשימת ציוד
+            </Link>
+            <Link
+              href="/classes"
+              className="hover:text-primary transition-colors duration-state-change no-underline"
+            >
+              הכיתות שלנו
+            </Link>
+            <Link
+              href="/gallery"
+              className="hover:text-primary transition-colors duration-state-change no-underline"
+            >
+              גלריית תמונות
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

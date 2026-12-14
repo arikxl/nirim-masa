@@ -6,7 +6,7 @@ import { useUser } from "@clerk/nextjs";
 import { api } from "../../convex/_generated/api";
 import type { UserRole } from "../../convex/schema";
 import { ROLE_LABELS, UNASSIGNED_CLASS } from "@/lib/convex-config";
-import { Check, Database, GraduationCap, Loader2, UserCog } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 
 export function ConvexUserSyncPanel() {
   const { user, isLoaded } = useUser();
@@ -29,7 +29,7 @@ export function ConvexUserSyncPanel() {
       user.fullName ||
       user.firstName ||
       email.split("@")[0] ||
-      "משתמש מסע נירים";
+      "משתמש מסע ניצן נירים";
 
     setIsSyncing(true);
     setSyncError(null);
@@ -77,64 +77,53 @@ export function ConvexUserSyncPanel() {
   const currentClass = convexUser?.className || UNASSIGNED_CLASS;
 
   return (
-    <div className="w-full rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col gap-3 text-start">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-          <Database className="w-4 h-4 text-brand-700 shrink-0" />
-          <span>פרופיל משתמש ב-Convex</span>
-        </div>
-
-        {isSyncing || convexUser === undefined ? (
-          <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600" />
-            <span>מסנכרן...</span>
-          </span>
-        ) : convexUser ? (
-          <span className="inline-flex items-center gap-1 text-[11px] text-brand-700 font-medium bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200">
-            <Check className="w-3 h-3" />
-            <span>מסונכרן במסד הנתונים</span>
-          </span>
-        ) : null}
-      </div>
-
+    <div className="w-full flex flex-col gap-gutter-md text-start">
       {syncError && (
-        <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5">
+        <p className="text-label-sm text-on-error-container bg-error-container rounded-xl p-3">
           {syncError}
         </p>
       )}
 
-      <div className="flex items-center justify-between gap-3 pt-1">
-        <div className="flex flex-col">
-          <span className="text-xs text-slate-500">דרגת משתמש נוכחית:</span>
-          <span className="text-xs text-slate-600 mt-0.5">
-            {roleInfo.description}
+      {/* Stitch _4 2-column recessed tiles for Role & Class */}
+      <div className={`grid gap-gutter-md ${hasClass ? "grid-cols-2" : "grid-cols-1"}`}>
+        <div className="p-gutter-md rounded-xl bg-surface-container-low flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-sm text-on-surface-variant">
+            תפקיד
+          </span>
+          <span className="font-title text-title-md text-on-surface">
+            {roleInfo.label}
           </span>
         </div>
-        <span
-          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${roleInfo.badgeClass}`}
-        >
-          <UserCog className="w-3.5 h-3.5" />
-          <span>{roleInfo.label}</span>
-        </span>
+
+        {hasClass && (
+          <div className="p-gutter-md rounded-xl bg-surface-container-low flex flex-col gap-gutter-xs">
+            <span className="font-label text-label-sm text-on-surface-variant">
+              כיתה משויכת
+            </span>
+            <span className="font-title text-title-md text-on-surface">
+              {currentClass === UNASSIGNED_CLASS
+                ? UNASSIGNED_CLASS
+                : `כיתה ${currentClass}`}
+            </span>
+          </div>
+        )}
       </div>
 
-      {hasClass && (
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
-          <span className="text-xs text-slate-500 flex items-center gap-1.5">
-            <GraduationCap className="w-3.5 h-3.5 text-brand-700" />
-            <span>כיתה משויכת:</span>
+      {/* Subtle sync status indicator */}
+      <div className="flex items-center justify-between text-label-sm text-on-surface-variant">
+        <span>סנכרון חשבון</span>
+        {isSyncing || convexUser === undefined ? (
+          <span className="inline-flex items-center gap-1 text-on-surface-variant">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+            <span>מסנכרן...</span>
           </span>
-          <span
-            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-              currentClass === UNASSIGNED_CLASS
-                ? "bg-amber-50 text-amber-800 border-amber-200"
-                : "bg-brand-50 text-brand-800 border-brand-200"
-            }`}
-          >
-            {currentClass}
+        ) : convexUser ? (
+          <span className="inline-flex items-center gap-1 text-primary font-label">
+            <Check className="w-3.5 h-3.5" />
+            <span>מחובר ומסונכרן</span>
           </span>
-        </div>
-      )}
+        ) : null}
+      </div>
     </div>
   );
 }

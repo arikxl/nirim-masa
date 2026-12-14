@@ -38,7 +38,6 @@ function AdminUsersTableContent() {
     isLoaded && user?.id && isAdmin ? { requesterClerkId: user.id } : "skip"
   );
 
-  // איסוף כל שמות הכיתות הקיימים (ט׳-י״ב + כיתות מותאמות אישית שכבר הוזנו)
   const availableClasses = useMemo(() => {
     const set = new Set<string>(PRESET_CLASSES);
     for (const u of users ?? []) {
@@ -49,7 +48,6 @@ function AdminUsersTableContent() {
     return Array.from(set);
   }, [users]);
 
-  // רק אדמינים רואים את הטבלה
   if (!isLoaded || !user || !isAdmin) {
     return null;
   }
@@ -106,29 +104,29 @@ function AdminUsersTableContent() {
     <section
       id="admin-users"
       aria-labelledby="admin-users-heading"
-      className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-brand-950/[0.02] border-t border-brand-900/10"
+      className="py-section px-4 sm:px-page-margin bg-surface border-t border-outline-variant"
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex flex-col gap-1.5 text-start">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-purple-800 bg-purple-100 border border-purple-200 px-3 py-1 rounded-full w-fit">
-              <Shield className="w-3.5 h-3.5" />
-              <span>אזור ניהול – גלוי לאדמינים בלבד</span>
+      <div className="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+        <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div className="flex flex-col gap-gutter-xs text-start">
+            <div className="inline-flex items-center gap-1.5 text-label-sm font-label text-on-secondary-container bg-secondary-container px-3 py-1 rounded-full w-fit">
+              <Shield className="w-3.5 h-3.5 text-secondary" />
+              <span>אזור ניהול — גלוי לאדמינים בלבד</span>
             </div>
             <h2
               id="admin-users-heading"
-              className="text-xl sm:text-2xl font-extrabold text-slate-900"
+              className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface"
             >
-              טבלת משתמשים שהתחברו למערכת
+              ניהול משתמשים, דרגות וכיתות
             </h2>
-            <p className="text-sm text-slate-600">
-              ניהול הרשאות, מינוי מורים והקצאת כיתה (ט׳ עד י״ב או שם כיתה מותאם
-              אישית) לכל מורה ותלמיד.
+            <p className="font-body text-body-md text-on-surface-variant">
+              מינוי מורים והקצאת כיתה (ט׳ עד י״ב או שם כיתה מותאם אישית) לכל
+              מורה ותלמיד.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-xs text-sm font-semibold text-slate-700 self-start sm:self-center">
-            <Users className="w-4 h-4 text-brand-700" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-lg text-on-surface tabular-nums">
+            <Users className="w-4 h-4 text-primary" />
             <span>סה״כ רשומים: {users ? users.length : "..."}</span>
           </div>
         </div>
@@ -141,15 +139,15 @@ function AdminUsersTableContent() {
         >
           <table className="admin-users-table">
             <caption id="admin-users-table-caption" className="sr-only">
-              טבלת כל המשתמשים שהתחברו למערכת מסע נירים, דרגות ההרשאה והכיתות
+              טבלת כל המשתמשים שהתחברו למערכת מסע ניצן נירים, תפקידים ההרשאה והכיתות
               שלהם
             </caption>
             <thead>
               <tr>
                 <th scope="col">משתמש</th>
                 <th scope="col">אימייל</th>
-                <th scope="col">דרגה נוכחית</th>
-                <th scope="col">שינוי דרגה</th>
+                <th scope="col">תפקיד נוכחי</th>
+                <th scope="col">שינוי תפקיד</th>
                 <th scope="col">כיתה (מורה / תלמיד)</th>
                 <th scope="col">כניסה אחרונה</th>
               </tr>
@@ -157,8 +155,8 @@ function AdminUsersTableContent() {
             <tbody>
               {!users ? (
                 <tr>
-                  <th scope="row" className="text-slate-500">
-                    טוען משתמשים מ-Convex...
+                  <th scope="row" className="text-on-surface-variant">
+                    טוען משתמשים...
                   </th>
                   <td />
                   <td />
@@ -168,7 +166,7 @@ function AdminUsersTableContent() {
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <th scope="row" className="text-slate-500">
+                  <th scope="row" className="text-on-surface-variant">
                     טרם נרשמו משתמשים
                   </th>
                   <td />
@@ -201,35 +199,33 @@ function AdminUsersTableContent() {
                               alt=""
                               width={36}
                               height={36}
-                              className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0 block"
+                              className="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0 block"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-full bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-full bg-secondary text-on-secondary font-title text-label-sm flex items-center justify-center shrink-0">
                               {u.name.slice(0, 2)}
                             </div>
                           )}
-                          <div className="flex flex-col">
-                            <div className="flex items-center gap-2">
-                              <span className="font-bold text-slate-900 text-sm">
-                                {u.name}
+                          <div className="flex items-center gap-2">
+                            <span className="font-title text-label-lg text-on-surface">
+                              {u.name}
+                            </span>
+                            {isCurrentUser && (
+                              <span className="text-[11px] font-label px-2 py-0.5 rounded-full bg-on-primary-container text-primary">
+                                את/ה
                               </span>
-                              {isCurrentUser && (
-                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
-                                  את/ה
-                                </span>
-                              )}
-                            </div>
+                            )}
                           </div>
                         </div>
                       </th>
 
-                      <td className="font-mono text-xs text-slate-600">
+                      <td className="font-mono text-xs text-on-surface-variant">
                         {u.email || "—"}
                       </td>
 
                       <td>
                         <span
-                          className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${roleMeta.badgeClass}`}
+                          className={`inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label border ${roleMeta.badgeClass}`}
                         >
                           {roleMeta.label}
                         </span>
@@ -246,7 +242,7 @@ function AdminUsersTableContent() {
                               e.target.value as UserRole
                             )
                           }
-                          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-600 disabled:opacity-50 cursor-pointer"
+                          className="rounded-xl border border-outline-variant bg-surface-container-low px-3 py-1.5 text-label-sm font-label text-on-surface hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 cursor-pointer"
                         >
                           {ALL_ROLES.map((r) => (
                             <option key={r} value={r}>
@@ -256,10 +252,9 @@ function AdminUsersTableContent() {
                         </select>
                       </td>
 
-                      {/* טור כיתה: מוצג רק למורה ולתלמיד; אדמינים ומשקיפים לא משויכים לכיתה */}
                       <td>
                         {!canHaveClass ? (
-                          <span className="text-xs text-slate-400 italic">
+                          <span className="text-label-sm text-outline italic">
                             לא משויך לכיתה
                           </span>
                         ) : isEditingCustom ? (
@@ -283,7 +278,7 @@ function AdminUsersTableContent() {
                               }}
                               placeholder="הקלד שם כיתה..."
                               aria-label={`הקלדת שם כיתה מותאם אישית עבור ${u.name}`}
-                              className="w-28 rounded-xl border border-brand-400 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                              className="w-28 rounded-xl border border-primary bg-surface-container-lowest px-2.5 py-1 text-label-sm font-label text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                               autoFocus
                             />
                             <button
@@ -296,7 +291,7 @@ function AdminUsersTableContent() {
                                 )
                               }
                               title="שמירת כיתה"
-                              className="p-1.5 rounded-lg bg-brand-700 text-white hover:bg-brand-800 disabled:opacity-50 cursor-pointer"
+                              className="p-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container disabled:opacity-50 cursor-pointer"
                             >
                               <Check className="w-3.5 h-3.5" />
                             </button>
@@ -304,7 +299,7 @@ function AdminUsersTableContent() {
                               type="button"
                               onClick={() => setCustomClassTargetId(null)}
                               title="ביטול"
-                              className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
+                              className="p-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high cursor-pointer"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -326,10 +321,10 @@ function AdminUsersTableContent() {
                                   handleClassChange(u.clerkId, val);
                                 }
                               }}
-                              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600 disabled:opacity-50 cursor-pointer ${
+                              className={`rounded-xl border px-3 py-1.5 text-label-sm font-label focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 cursor-pointer ${
                                 currentClass === UNASSIGNED_CLASS
-                                  ? "border-amber-200 bg-amber-50/70 text-amber-800"
-                                  : "border-brand-200 bg-brand-50/70 text-brand-900"
+                                  ? "border-secondary/30 bg-secondary-container/50 text-on-secondary-container"
+                                  : "border-primary/20 bg-on-primary-container/50 text-primary"
                               }`}
                             >
                               {availableClasses.map((cls) => (
@@ -350,7 +345,7 @@ function AdminUsersTableContent() {
                               }
                               title="הקלדת שם כיתה מותאם אישית"
                               aria-label={`הקלדת שם כיתה מותאם אישית עבור ${u.name}`}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-brand-700 hover:bg-brand-50 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-outline hover:text-primary hover:bg-surface-container-low transition-colors cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" />
                             </button>
@@ -358,7 +353,7 @@ function AdminUsersTableContent() {
                         )}
                       </td>
 
-                      <td className="text-xs text-slate-500 whitespace-nowrap">
+                      <td className="font-mono text-xs text-on-surface-variant whitespace-nowrap tabular-nums">
                         {formattedDate}
                       </td>
                     </tr>

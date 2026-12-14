@@ -52,31 +52,31 @@ function TripDetailCard({
   onDelete?: (tripId: Id<"trips">) => void;
 }) {
   return (
-    <article className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <h3 className="text-lg font-extrabold text-slate-900">
+    <article className="flex flex-col gap-gutter-lg p-gutter-md sm:p-gutter-lg rounded-2xl bg-surface-container-lowest border border-outline-variant">
+      <header className="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div className="flex flex-col gap-gutter-xs">
+          <div className="flex flex-wrap items-center gap-gutter-sm">
+            <h3 className="font-title text-headline-md text-on-surface">
               {trip.name}
             </h3>
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-extrabold bg-brand-100 text-brand-800 border border-brand-200">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
               {trip.distanceKm} ק״מ
             </span>
           </div>
           {trip.subtitle && (
-            <p className="text-sm font-medium text-slate-600">
+            <p className="font-body text-body-md text-on-surface-variant">
               {trip.subtitle}
             </p>
           )}
         </div>
 
         {isAdmin && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-gutter-sm">
             {onEdit && (
               <button
                 type="button"
                 onClick={() => onEdit(trip)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-800 border border-slate-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-label-sm font-label bg-surface-container-low text-on-surface hover:bg-surface-container-high border border-outline-variant transition-colors duration-state-change cursor-pointer"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>עריכה</span>
@@ -87,64 +87,64 @@ function TripDetailCard({
                 type="button"
                 onClick={() => onDelete(trip._id)}
                 aria-label={`מחיקת הטיול ${trip.name}`}
-                className="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                className="p-2 rounded-full text-outline hover:text-error hover:bg-error-container/60 transition-colors duration-state-change cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             )}
           </div>
         )}
-      </div>
+      </header>
 
-      {/* מדדי גובה וטיפוס */}
+      {/* מדדי גובה וטיפוס — Stitch _4 Metric Grid */}
       {(trip.elevationGainM !== undefined ||
         trip.elevationLossM !== undefined ||
         trip.maxElevationM !== undefined ||
         trip.minElevationM !== undefined) && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm sm:gap-gutter-md">
           {trip.elevationGainM !== undefined && (
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex flex-col gap-0.5">
-              <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                <ArrowUpRight className="w-3.5 h-3.5 text-brand-700" />
-                <span>טיפוס מצטבר</span>
-              </span>
-              <span className="text-sm font-bold text-slate-900">
+            <div className="p-gutter-md rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-1 text-primary">
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                <span className="font-label text-label-sm">טיפוס מצטבר</span>
+              </div>
+              <span className="font-title text-title-lg text-on-surface tabular-nums">
                 {trip.elevationGainM} מטר
               </span>
             </div>
           )}
 
           {trip.elevationLossM !== undefined && (
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex flex-col gap-0.5">
-              <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                <ArrowDownRight className="w-3.5 h-3.5 text-amber-700" />
-                <span>ירידה מצטברת</span>
-              </span>
-              <span className="text-sm font-bold text-slate-900">
+            <div className="p-gutter-md rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-1 text-secondary">
+                <ArrowDownRight className="w-3.5 h-3.5 shrink-0" />
+                <span className="font-label text-label-sm">ירידה מצטברת</span>
+              </div>
+              <span className="font-title text-title-lg text-on-surface tabular-nums">
                 {trip.elevationLossM} מטר
               </span>
             </div>
           )}
 
           {trip.maxElevationM !== undefined && (
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex flex-col gap-0.5">
-              <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                <Mountain className="w-3.5 h-3.5 text-brand-700" />
-                <span>גובה מקסימלי</span>
-              </span>
-              <span className="text-sm font-bold text-slate-900">
+            <div className="p-gutter-md rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-1 text-primary">
+                <Mountain className="w-3.5 h-3.5 shrink-0" />
+                <span className="font-label text-label-sm">גובה מקסימלי</span>
+              </div>
+              <span className="font-title text-title-lg text-on-surface tabular-nums">
                 {trip.maxElevationM} מטר
               </span>
             </div>
           )}
 
           {trip.minElevationM !== undefined && (
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex flex-col gap-0.5">
-              <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                <Mountain className="w-3.5 h-3.5 text-slate-500" />
-                <span>גובה מינימלי</span>
-              </span>
-              <span className="text-sm font-bold text-slate-900">
+            <div className="p-gutter-md rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-1 text-on-surface-variant">
+                <Mountain className="w-3.5 h-3.5 shrink-0" />
+                <span className="font-label text-label-sm">גובה מינימלי</span>
+              </div>
+              <span className="font-title text-title-lg text-on-surface tabular-nums">
                 {trip.minElevationM} מטר
               </span>
             </div>
@@ -154,32 +154,36 @@ function TripDetailCard({
 
       {/* נקודת התחלה, נקודת סיום וקישור למסלול */}
       {(trip.startPoint || trip.endPoint || trip.routeUrl) && (
-        <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex flex-wrap items-center gap-4 text-slate-600">
+        <footer className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div className="flex flex-wrap items-center gap-gutter-lg">
             {trip.startPoint && (
-              <span className="inline-flex items-center gap-1.5">
-                <Navigation className="w-3.5 h-3.5 text-brand-700" />
-                <strong className="text-slate-800">נקודת התחלה:</strong>
+              <div className="flex items-center gap-gutter-sm">
+                <Navigation className="w-4 h-4 text-primary shrink-0" />
+                <span className="font-label text-label-sm text-on-surface-variant">
+                  נקודת התחלה:
+                </span>
                 <code
                   dir="ltr"
-                  className="bg-slate-100 px-2 py-0.5 rounded font-mono text-[11px]"
+                  className="px-2 py-1 rounded-lg bg-surface-container font-mono text-label-sm text-on-surface tabular-nums"
                 >
                   {trip.startPoint.lat}, {trip.startPoint.lng}
                 </code>
-              </span>
+              </div>
             )}
 
             {trip.endPoint && (
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-700" />
-                <strong className="text-slate-800">נקודת סיום:</strong>
+              <div className="flex items-center gap-gutter-sm">
+                <MapPin className="w-4 h-4 text-secondary shrink-0" />
+                <span className="font-label text-label-sm text-on-surface-variant">
+                  נקודת סיום:
+                </span>
                 <code
                   dir="ltr"
-                  className="bg-slate-100 px-2 py-0.5 rounded font-mono text-[11px]"
+                  className="px-2 py-1 rounded-lg bg-surface-container font-mono text-label-sm text-on-surface tabular-nums"
                 >
                   {trip.endPoint.lat}, {trip.endPoint.lng}
                 </code>
-              </span>
+              </div>
             )}
           </div>
 
@@ -188,13 +192,13 @@ function TripDetailCard({
               href={trip.routeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 font-bold no-underline transition-colors"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xl bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-lg no-underline transition-colors duration-state-change"
             >
+              <ExternalLink className="w-4 h-4 text-primary" />
               <span>פתיחת מסלול במפה (Israel Hiking)</span>
-              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
-        </div>
+        </footer>
       )}
     </article>
   );
@@ -212,19 +216,16 @@ function TripsAndRostersContent() {
   const isTeacher = currentUser?.role === "teacher";
   const isAdmin = currentUser?.role === "admin";
 
-  // תלמיד שולף אך ורק את הטיולים ששויכו אליו
   const myStudentTrips = useQuery(
     api.users.getStudentTrips,
     currentUser?._id && isStudent ? { studentId: currentUser._id } : "skip"
   );
 
-  // מאגר כל הטיולים נטען רק עבור אדמין, מורה או משקיף
   const allTrips = useQuery(
     api.trips.listTrips,
     currentUser && !isStudent ? {} : "skip"
   );
 
-  // רשימת התלמידים נטענת רק עבור מורה או אדמין
   const allStudents = useQuery(
     api.users.listAllStudents,
     currentUser && (isTeacher || isAdmin) ? {} : "skip"
@@ -401,7 +402,7 @@ function TripsAndRostersContent() {
   };
 
   // ============================================================================
-  // תצוגת תלמיד: רואה אך ורק את הטיולים ששויכו אליו (ללא יכולת עריכה/שיוך עצמי)
+  // תצוגת תלמיד — Stitch _4 Assigned Treks Section
   // ============================================================================
   if (isStudent) {
     const totalMyKm = Number(
@@ -412,67 +413,66 @@ function TripsAndRostersContent() {
 
     return (
       <section
-        id="student-assigned-trips"
-        className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white/80"
+        id="trips-and-rosters"
+        className="bg-surface-container-low border-y border-outline-variant py-section px-4 sm:px-page-margin"
       >
-        <div className="max-w-7xl mx-auto flex flex-col gap-6">
-          <div className="rounded-3xl bg-brand-50/50 border border-brand-200/70 p-6 flex flex-col gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-brand-700 text-white flex items-center justify-center shrink-0">
-                  <Compass className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-xl font-extrabold text-slate-900">
-                      הטיולים ששויכו אליי ({currentUser.name})
-                    </h2>
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-brand-800 border border-brand-200">
-                      כיתה: {currentUser.className || UNASSIGNED_CLASS}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600">
-                    רשימת המסלולים והטיולים ששויכו אליך על ידי המורה שלך במסע
-                    נירים
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
-                <Link
-                  href="/gallery"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-brand-700 text-white hover:bg-brand-800 text-xs font-bold no-underline transition-colors shadow-xs"
-                >
-                  <Camera className="w-4 h-4" />
-                  <span>העלאת תמונות לגלריה (עד 5 לטיול)</span>
-                </Link>
-                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-brand-200 text-sm font-bold text-brand-800">
-                  <span>
-                    סה״כ טיולים: {myStudentTrips ? myStudentTrips.length : 0}
+        <div className="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+          <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div className="flex items-center gap-gutter-md">
+              <span className="w-11 h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </span>
+              <div className="flex flex-col gap-gutter-xs">
+                <div className="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">
+                    הטיולים ששויכו אליי
+                  </h2>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                    כיתה: {currentUser.className || UNASSIGNED_CLASS}
                   </span>
-                  <span className="text-slate-300">|</span>
-                  <span>סה״כ מרחק: {totalMyKm} ק״מ</span>
                 </div>
               </div>
             </div>
 
-            {!myStudentTrips ? (
-              <div className="rounded-2xl bg-white/80 border border-brand-200 p-6 text-center text-sm text-slate-500">
-                טוען את הטיולים שלך...
+            <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
+              <div className="px-gutter-md py-gutter-sm rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center gap-gutter-md tabular-nums">
+                <span className="font-label text-label-lg text-on-surface">
+                  סה״כ טיולים: {myStudentTrips ? myStudentTrips.length : 0}
+                </span>
+                <span className="text-outline-variant" aria-hidden="true">
+                  |
+                </span>
+                <span className="font-label text-label-lg text-primary">
+                  סה״כ מרחק: {totalMyKm} ק״מ
+                </span>
               </div>
-            ) : myStudentTrips.length === 0 ? (
-              <div className="rounded-2xl bg-white/80 border border-dashed border-brand-300 p-6 text-center text-sm text-slate-600">
-                עדיין לא שויכו אליך טיולים. כאשר המורה שלך ישייך אליך טיול, הוא
-                יופיע כאן עם כל פרטי המסלול והמפה.
-              </div>
-            ) : (
-              <div className="flex flex-col gap-4">
-                {myStudentTrips.map((trip) => (
-                  <TripDetailCard key={trip._id} trip={trip} isAdmin={false} />
-                ))}
-              </div>
-            )}
+
+              <Link
+                href="/gallery"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg no-underline transition-colors duration-state-change"
+              >
+                <Camera className="w-4 h-4" />
+                <span>העלאת תמונות לגלריה (עד 5 לטיול)</span>
+              </Link>
+            </div>
           </div>
+
+          {!myStudentTrips ? (
+            <div className="rounded-2xl bg-surface-container-lowest border border-outline-variant p-gutter-lg text-center font-body text-body-md text-on-surface-variant">
+              טוען את הטיולים שלך...
+            </div>
+          ) : myStudentTrips.length === 0 ? (
+            <div className="rounded-2xl bg-surface-container-lowest border border-dashed border-outline-variant p-gutter-lg text-center font-body text-body-md text-on-surface-variant">
+              עדיין לא שויכו אליך טיולים. כאשר המורה שלך ישייך אליך טיול, הוא
+              יופיע כאן עם כל פרטי המסלול והמפה.
+            </div>
+          ) : (
+            <div className="flex flex-col gap-gutter-md">
+              {myStudentTrips.map((trip) => (
+                <TripDetailCard key={trip._id} trip={trip} isAdmin={false} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     );
@@ -484,57 +484,56 @@ function TripsAndRostersContent() {
   return (
     <section
       id="trips-and-rosters"
-      className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white/80"
+      className="bg-surface-container-low border-y border-outline-variant py-section px-4 sm:px-page-margin"
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-10">
+      <div className="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
         {/* חלק 1: ניהול התלמידים ושיוך טיולים לתלמידים (עבור מורים ואדמינים) */}
         {(isTeacher || isAdmin) && (
-          <div className="rounded-3xl bg-blue-50/50 border border-blue-200/80 p-6 flex flex-col gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+          <div className="rounded-2xl bg-surface-container-lowest border border-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div className="flex items-center gap-gutter-md">
+                <span className="w-11 h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
                   <GraduationCap className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-xl font-extrabold text-slate-900">
+                </span>
+                <div className="flex flex-col gap-gutter-xs">
+                  <div className="flex flex-wrap items-center gap-gutter-sm">
+                    <h2 className="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface">
                       רשימת התלמידים שלי ושיוך טיולים ({currentUser.name})
                     </h2>
                     {isTeacher && (
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-blue-800 border border-blue-200">
+                      <span className="text-label-sm font-label px-3 py-0.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant">
                         כיתה: {currentUser.className || UNASSIGNED_CLASS}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-600">
+                  <p className="font-body text-body-md text-on-surface-variant">
                     תלמידים המשויכים לכיתה שלך מופיעים כאן אוטומטית, וניתן גם
-                    לבחור תלמידים נוספים ולשייך להם טיולים
+                    לבחור תלמידים נוספים ולשייך להם טיולים.
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+              <div className="flex flex-wrap items-center gap-gutter-sm">
                 <Link
                   href="/gallery"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-700 text-white hover:bg-blue-800 text-xs font-bold no-underline transition-colors shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary text-on-secondary hover:opacity-90 font-label text-label-sm no-underline transition-opacity"
                 >
                   <Camera className="w-3.5 h-3.5" />
-                  <span>אישור תמונות תלמידים לגלריה</span>
+                  <span>אישור תמונות תלמידים</span>
                 </Link>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-bold text-blue-800">
-                  <Users className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface tabular-nums">
+                  <Users className="w-3.5 h-3.5 text-primary" />
                   <span>
                     {myTeacherStudents ? myTeacherStudents.length : 0} תלמידים
-                    ברשימה שלי
                   </span>
                 </span>
               </div>
             </div>
 
             {/* בחירת תלמידים לשיוך לרשימת המורה */}
-            <div className="rounded-2xl bg-white border border-blue-100 p-4 flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                <UserCheck className="w-4 h-4 text-blue-700" />
+            <div className="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div className="flex items-center gap-2 font-label text-label-sm text-on-surface">
+                <UserCheck className="w-4 h-4 text-primary" />
                 <span>
                   בחירת תלמידים לרשימת התלמידים שלך (מתוך כל המשתמשים שדרגתם
                   ״תלמיד״):
@@ -542,7 +541,7 @@ function TripsAndRostersContent() {
               </div>
 
               {!allStudents || allStudents.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-label-sm text-on-surface-variant">
                   אין כרגע משתמשים שדרגתם מוגדרת כ״תלמיד״.
                 </p>
               ) : (
@@ -565,19 +564,19 @@ function TripsAndRostersContent() {
                         onClick={() =>
                           handleToggleStudentForTeacher(student._id)
                         }
-                        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-label-sm font-label border transition-colors duration-state-change cursor-pointer ${
                           isMyStudent
-                            ? "bg-blue-700 text-white border-blue-700 shadow-xs"
-                            : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300"
+                            ? "bg-primary text-on-primary border-primary"
+                            : "bg-surface-container-lowest text-on-surface border-outline-variant hover:border-primary"
                         }`}
                       >
                         {isMyStudent && <Check className="w-3.5 h-3.5" />}
                         <span>{student.name}</span>
                         <span
-                          className={`text-[10px] px-1.5 py-0.5 rounded-md ${
+                          className={`text-[11px] px-1.5 py-0.5 rounded-full ${
                             isMyStudent
-                              ? "bg-blue-800/80 text-blue-100"
-                              : "bg-slate-200/80 text-slate-600"
+                              ? "bg-primary-container text-on-primary-container"
+                              : "bg-surface-container-low text-on-surface-variant"
                           }`}
                         >
                           {studentClass}
@@ -589,48 +588,48 @@ function TripsAndRostersContent() {
               )}
             </div>
 
-            {/* כרטיסיות התלמידים המשויכים למורה + שיוך כל טיול קיים לתלמיד */}
+            {/* כרטיסיות התלמידים המשויכים למורה */}
             {!myTeacherStudents || myTeacherStudents.length === 0 ? (
-              <div className="rounded-2xl bg-white/80 border border-dashed border-blue-200 p-5 text-center text-sm text-slate-600">
+              <div className="rounded-xl bg-surface-container-low border border-dashed border-outline-variant p-gutter-md text-center font-body text-body-md text-on-surface-variant">
                 בחרו תלמיד אחד או יותר מהרשימה למעלה כדי לשייך לו טיולים.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
                 {myTeacherStudents.map(({ student, trips, totalKm }) => (
                   <div
                     key={student._id}
-                    className="rounded-2xl bg-white border border-blue-200/80 p-5 shadow-xs flex flex-col gap-4"
+                    className="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-md"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-full bg-secondary text-on-secondary font-title text-label-sm flex items-center justify-center shrink-0">
                           {student.name.slice(0, 2)}
                         </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-slate-900 text-sm">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="font-title text-title-md text-on-surface truncate">
                               {student.name}
                             </h3>
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="text-[11px] font-label px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant">
                               כיתה: {student.className || UNASSIGNED_CLASS}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500">
+                          <p className="font-mono text-[11px] text-on-surface-variant truncate">
                             {student.email}
                           </p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200">
-                        {trips.length} טיולים ({Number(totalKm.toFixed(2))} ק״מ)
+                      <span className="text-label-sm font-label px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container tabular-nums shrink-0">
+                        {trips.length} טיולים • {Number(totalKm.toFixed(2))} ק״מ
                       </span>
                     </div>
 
-                    <div className="flex flex-col gap-2 pt-2 border-t border-slate-100">
-                      <span className="text-xs font-semibold text-slate-600">
+                    <div className="flex flex-col gap-2 pt-gutter-sm border-t border-outline-variant">
+                      <span className="text-label-sm font-label text-on-surface-variant">
                         שיוך טיולים קיימים עבור {student.name}:
                       </span>
                       {!allTrips || allTrips.length === 0 ? (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-label-sm text-outline">
                           טרם נוצרו טיולים במערכת.
                         </span>
                       ) : (
@@ -649,10 +648,10 @@ function TripsAndRostersContent() {
                                     trip._id
                                   )
                                 }
-                                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-label-sm font-label border transition-colors duration-state-change cursor-pointer ${
                                   hasTrip
-                                    ? "bg-brand-700 text-white border-brand-700"
-                                    : "bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-300"
+                                    ? "bg-primary text-on-primary border-primary"
+                                    : "bg-surface-container-lowest text-on-surface border-outline-variant hover:border-primary"
                                 }`}
                               >
                                 {hasTrip && <Check className="w-3.5 h-3.5" />}
@@ -673,20 +672,19 @@ function TripsAndRostersContent() {
         )}
 
         {/* חלק 2: מאגר הטיולים (לאדמין: טופס הוספה/עריכה + מחיקה; למורה/משקיף: צפייה בלבד) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* טופס הוספה ועריכה של טיול - מוצג לאדמין בלבד! */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           {isAdmin && (
-            <div className="lg:col-span-5 rounded-3xl bg-sand-50/90 border border-sand-200 p-6 shadow-xs">
+            <div className="lg:col-span-5 rounded-2xl bg-surface-container-lowest border border-outline-variant p-gutter-lg">
               <form
                 action="/trips"
                 method="POST"
                 onSubmit={handleSaveTrip}
                 noValidate
               >
-                <fieldset className="border-0 p-0 m-0 flex flex-col gap-4">
+                <fieldset className="border-0 p-0 m-0 flex flex-col gap-gutter-md">
                   <div className="flex items-center justify-between gap-2">
-                    <legend className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                      <Route className="w-5 h-5 text-brand-700" />
+                    <legend className="font-title text-title-lg text-on-surface flex items-center gap-2">
+                      <Route className="w-5 h-5 text-primary" />
                       <span>
                         {editingTripId
                           ? "עריכת טיול קיים (אדמין)"
@@ -698,26 +696,25 @@ function TripsAndRostersContent() {
                       <button
                         type="button"
                         onClick={resetForm}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-label-sm font-label text-on-surface-variant hover:text-on-surface bg-surface-container-low px-2.5 py-1 rounded-full border border-outline-variant cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
-                        <span>ביטול עריכה</span>
+                        <span>ביטול</span>
                       </button>
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-600 -mt-2">
-                    רק אדמין מורשה להוסיף, לערוך או למחוק טיולים בטבלת{" "}
-                    <code>trips</code>.
+                  <p className="text-label-sm text-on-surface-variant -mt-2">
+                    רק אדמין מורשה להוסיף, לערוך או למחוק טיולים במאגר.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-name-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
-                        שם טיול <span className="text-red-600">*</span>
+                        שם טיול <span className="text-error">*</span>
                       </label>
                       <input
                         id="trip-name-input"
@@ -730,14 +727,14 @@ function TripsAndRostersContent() {
                           if (formError) setFormError(null);
                         }}
                         placeholder="מסלול הרי יהודה"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-subtitle-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         שם משני (אזור)
                       </label>
@@ -748,7 +745,7 @@ function TripsAndRostersContent() {
                         value={subtitle}
                         onChange={(e) => setSubtitle(e.target.value)}
                         placeholder="אזור נס הרים - בית שמש"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -757,9 +754,9 @@ function TripsAndRostersContent() {
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-km-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
-                        מרחק כולל (ק״מ) <span className="text-red-600">*</span>
+                        מרחק כולל (ק״מ) <span className="text-error">*</span>
                       </label>
                       <input
                         id="trip-km-input"
@@ -773,14 +770,14 @@ function TripsAndRostersContent() {
                           if (formError) setFormError(null);
                         }}
                         placeholder="10.04"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-gain-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         טיפוס מצטבר (מ׳)
                       </label>
@@ -792,14 +789,14 @@ function TripsAndRostersContent() {
                         value={elevationGainM}
                         onChange={(e) => setElevationGainM(e.target.value)}
                         placeholder="194"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1 col-span-2 sm:col-span-1">
                       <label
                         htmlFor="trip-loss-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         ירידה מצטברת (מ׳)
                       </label>
@@ -811,7 +808,7 @@ function TripsAndRostersContent() {
                         value={elevationLossM}
                         onChange={(e) => setElevationLossM(e.target.value)}
                         placeholder="492"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -820,7 +817,7 @@ function TripsAndRostersContent() {
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-max-elev-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         גובה מקסימלי (מ׳)
                       </label>
@@ -832,14 +829,14 @@ function TripsAndRostersContent() {
                         value={maxElevationM}
                         onChange={(e) => setMaxElevationM(e.target.value)}
                         placeholder="608"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-min-elev-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         גובה מינימלי (מ׳)
                       </label>
@@ -851,7 +848,7 @@ function TripsAndRostersContent() {
                         value={minElevationM}
                         onChange={(e) => setMinElevationM(e.target.value)}
                         placeholder="277"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -860,7 +857,7 @@ function TripsAndRostersContent() {
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-start-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         נקודת התחלה (Lat, Lng)
                       </label>
@@ -872,14 +869,14 @@ function TripsAndRostersContent() {
                         value={startCoords}
                         onChange={(e) => setStartCoords(e.target.value)}
                         placeholder="31.711611, 35.045574"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 font-mono text-label-lg rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1">
                       <label
                         htmlFor="trip-end-input"
-                        className="text-xs font-semibold text-slate-800"
+                        className="text-label-sm font-label text-on-surface"
                       >
                         נקודת סיום (Lat, Lng)
                       </label>
@@ -891,7 +888,7 @@ function TripsAndRostersContent() {
                         value={endCoords}
                         onChange={(e) => setEndCoords(e.target.value)}
                         placeholder="31.680314, 34.974511"
-                        className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                        className="w-full min-h-[48px] px-3 py-2 font-mono text-label-lg rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -899,7 +896,7 @@ function TripsAndRostersContent() {
                   <div className="flex flex-col gap-1">
                     <label
                       htmlFor="trip-url-input"
-                      className="text-xs font-semibold text-slate-800"
+                      className="text-label-sm font-label text-on-surface"
                     >
                       קישור למסלול (Israel Hiking / מפה)
                     </label>
@@ -911,7 +908,7 @@ function TripsAndRostersContent() {
                       value={routeUrl}
                       onChange={(e) => setRouteUrl(e.target.value)}
                       placeholder="https://israelhiking.osm.org.il/share/..."
-                      className="w-full min-h-[48px] px-3 py-2 text-base rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                      className="w-full min-h-[48px] px-3 py-2 text-body-md rounded-xl border border-outline-variant bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
 
@@ -919,7 +916,7 @@ function TripsAndRostersContent() {
                     {formError && (
                       <p
                         role="alert"
-                        className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl p-3"
+                        className="text-label-sm font-label text-on-error-container bg-error-container rounded-xl p-3"
                       >
                         {formError}
                       </p>
@@ -955,35 +952,35 @@ function TripsAndRostersContent() {
           <div
             className={`${
               isAdmin ? "lg:col-span-7" : "lg:col-span-12"
-            } flex flex-col gap-4`}
+            } flex flex-col gap-gutter-md`}
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-brand-700" />
+                <h2 className="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-primary" />
                   <span>מאגר הטיולים במערכת</span>
                 </h2>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-label-sm text-on-surface-variant mt-0.5">
                   {isAdmin
                     ? "לחצו על ״עריכה״ כדי לעדכן פרטי טיול או על סמל הפח למחיקה."
                     : "צפייה בכל הטיולים הקיימים במערכת (הוספה, עריכה ומחיקה פתוחות לאדמין בלבד)."}
                 </p>
               </div>
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200">
+              <span className="text-label-sm font-label px-3 py-1 rounded-full bg-surface-container-lowest text-primary border border-outline-variant tabular-nums">
                 {allTrips ? `${allTrips.length} טיולים` : "טוען..."}
               </span>
             </div>
 
             {!allTrips ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+              <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-gutter-lg text-body-md text-on-surface-variant">
                 טוען טיולים...
               </div>
             ) : allTrips.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+              <div className="rounded-2xl border border-dashed border-outline-variant bg-surface-container-lowest p-gutter-lg text-body-md text-on-surface-variant">
                 עדיין לא נוספו טיולים למערכת.
               </div>
             ) : (
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-gutter-md">
                 {allTrips.map((trip) => (
                   <TripDetailCard
                     key={trip._id}
