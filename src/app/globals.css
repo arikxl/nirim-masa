@@ -1,8 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Rubik:wght@600;700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  /* Font Family Tokens */
+  --font-heebo: "Heebo";
+  --font-rubik: "Rubik";
+  --font-ibm-plex-mono: "IBM Plex Mono";
+
   /* Stitch Social Trail Feed Design System Tokens */
   --color-primary: #065f46;
   --color-on-primary: #ffffff;

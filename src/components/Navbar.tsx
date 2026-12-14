@@ -119,7 +119,7 @@ export function Navbar({ isConfigured }: { isConfigured: boolean }) {
                       <LogIn className="w-4 h-4 hidden sm:block" />
                       <span className="font-label text-label-sm sm:text-label-lg">
                         <span className="sm:hidden">התחברות</span>
-                        <span className="hidden sm:inline">כניסה לפורטל</span>
+                        <span className="hidden sm:inline">כניסה</span>
                       </span>
                     </button>
                   </SignInButton>

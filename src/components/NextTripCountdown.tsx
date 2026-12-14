@@ -58,7 +58,7 @@ function LiveHeroStatusBadge() {
   const text =
     settings && !settings.hideCountdown && settings.location
       ? `המסע הבא • ${settings.location}`
-      : "פורטל מסע ניצן נירים • תוכנית המסעות";
+      : "מסע ניצן נירים • תוכנית המסעות";
 
   return (
     <span
